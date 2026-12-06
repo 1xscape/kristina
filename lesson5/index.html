@@ -221,6 +221,40 @@ main{max-width:940px;padding:26px 35px 53px}
 @media (max-width:860px){.sidebar{width:215px;flex-basis:215px}main{padding:23px 24px 44px}.header-inner{padding:14px 24px 0}}
 @media (max-width:700px){body{font-size:17px}.sidebar{position:fixed;left:0;top:0;transform:translateX(-104%);height:100dvh;width:285px;max-width:85vw;transition:transform .19s ease;z-index:99}.sidebar.open{transform:translateX(0)}.scrim.visible{display:block;position:fixed;inset:0;background:#29202772;z-index:96}.header-inner{justify-content:space-between;padding:11px 15px 3px}.mobile-toggle{display:inline-flex}.header-inner .brand{display:none}main{padding:14px 16px 38px}.person{gap:12px}.person .avatar{width:79px;height:94px;min-height:94px}.person p{font-size:15px}.room-grid,.object-grid,.chore-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.room-tile,.object-tile,.chore-tile{padding:11px;min-height:auto}.room-tile .room-pic{height:56px}.room-tile b,.object-tile b,.chore-tile b{font-size:15px}.room-tile small,.object-tile small,.chore-tile small{font-size:13px}.stats-person{padding:13px}.article{font-size:17px}.opt{font-size:16px}.single-line{font-size:17px}.entry .fill{width:156px!important}.sentence-blank{min-width:118px;max-width:210px}.chat-composer{flex-direction:row}.chat-composer button{align-self:stretch}.scene svg{max-height:200px}}
 @media (max-width:420px){.room-grid,.object-grid,.chore-grid{grid-template-columns:1fr 1fr}.object-tile .opt{font-size:14px;padding:7px}.stats-person{gap:10px}.stats-person .mini{width:58px;flex-basis:58px}.statline span{font-size:12px}.entry .fill{width:134px!important}.inline-result{font-size:12px}.order-item{padding:10px 9px}.order-item .ordertext{font-size:15px}}
+
+/* Conversations: compact mobile messaging, no gradients or shadows */
+.group-avatar{background:#d6c2ce;color:#513f4e;width:37px;height:37px;border-radius:50%;display:grid;place-items:center;font:800 12px Tahoma,sans-serif;flex:none}
+.phone{width:min(510px,100%);margin:18px auto 10px;background:#e8e0de;border:6px solid #55434f;border-radius:33px;overflow:hidden;color:#302a30}
+.phone-status{height:28px;display:flex;align-items:center;justify-content:space-between;padding:1px 18px;font:700 11px/1 Tahoma,sans-serif;background:#f4eeeb;color:#665760}
+.phone-status-icons{letter-spacing:1px;font-size:12px}
+.phone-contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 11px 9px;background:#f4eeeb;border-bottom:1px solid #d6cacd}
+.phone-contact{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;background:transparent;border:1px solid transparent;border-radius:13px;padding:6px 3px;color:#62545d;font:700 12px Tahoma,sans-serif}
+.phone-contact img{width:27px;height:27px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.phone-contact.selected{background:#e5d7df;border-color:#cdb6c4;color:#3e303a}
+.phone-head{display:flex;align-items:center;gap:10px;padding:10px 15px;background:#f5efed;border-bottom:1px solid #d8cdd0}
+.phone-head img{height:36px;width:36px;border-radius:50%;object-fit:cover;flex:none}
+.phone-head strong{font:700 16px/1.35 Tahoma,sans-serif;display:block}
+.phone-head small{color:#80717b;font:400 12px/1.5 Tahoma,sans-serif;display:block}
+.phone-thread{height:355px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:11px;padding:20px 15px 16px;background:#e9e2df;scrollbar-width:thin}
+.phone-date{text-align:center;font:700 11px/1.5 Tahoma,sans-serif;color:#887782;padding:3px 0 6px}
+.phone-message{max-width:84%;width:max-content;border-radius:15px 15px 15px 5px;background:#f8f3f0;padding:10px 12px;color:#3a3238;font-size:15px;line-height:1.55;border:1px solid #e0d5d4;overflow-wrap:anywhere;white-space:pre-wrap}
+.phone-message.mine{align-self:flex-end;background:#d9c7d3;border-color:#cbb6c3;border-radius:15px 15px 5px 15px}
+.phone-message .who{display:block;font:750 11px/1.4 Tahoma,sans-serif;letter-spacing:.01em;color:#846a7b;margin-bottom:4px}
+.phone-prompts{padding:10px 12px 9px;background:#f0e9e6;border-top:1px solid #d9cdcf}
+.phone-prompts-label{font:700 11px/1.35 Tahoma,sans-serif;color:#786973;margin-bottom:7px}
+.prompt-chips{display:flex;gap:6px;flex-wrap:wrap}
+.prompt-chip{border:1px solid #c9b9c1;background:#f8f3f0;color:#6b5264;border-radius:18px;padding:7px 10px;font:650 12px/1.35 Tahoma,sans-serif;max-width:100%;text-align:left}
+.prompt-chip:hover,.prompt-chip:focus-visible{background:#e7dce2}
+.phone-compose{display:flex;align-items:center;gap:8px;padding:10px 12px 12px;background:#f5efed;border-top:1px solid #d6cacc}
+.phone-compose input{flex:1;min-width:0;width:100%;border:1px solid #cabbc4;background:#fffaf7;border-radius:22px;padding:10px 12px;min-height:43px;color:#332b30;font:15px/1.35 Tahoma,sans-serif}
+.phone-send{width:43px;height:43px;flex:0 0 43px;border-radius:50%;border:0;background:#705569;color:#f8f1f3;font:700 21px/1 Georgia,serif;display:grid;place-items:center}
+.phone-send:hover{background:#55414f}
+.phone-send:disabled{opacity:.5}
+.phone-caption{font:13px/1.55 Tahoma,sans-serif;text-align:center;color:#796b71;margin:8px 0 20px}
+.phone-state{font-size:14px;line-height:1.5;color:#65525e;margin:13px 0 0;text-align:center}
+.timeline-check{margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.timeline-check .feedback{margin:0}
+@media (max-width:700px){.phone{width:100%;border-width:4px;border-radius:27px}.phone-thread{height:330px}.phone-contacts{padding:8px 7px}.phone-contact{font-size:11px;gap:5px}.phone-contact img{width:24px;height:24px}.prompt-chip{font-size:12px}.phone-message{max-width:90%}}
 </style>
 
 </head>
@@ -238,6 +272,9 @@ const BASE={page:0,answers:{},checked:{},decisions:{},notes:{},visited:{},scramb
 let data=structuredClone(BASE);
 try {const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object') data={...data,...saved,answers:{...data.answers,...saved.answers},checked:{...data.checked,...saved.checked},decisions:{...data.decisions,...saved.decisions},notes:{...data.notes,...saved.notes},visited:{...data.visited,...saved.visited},scramble:{...data.scramble,...saved.scramble}};}catch(e){}
 if(!data.chore)data.chore={};
+if(!data.interviewDrafts || typeof data.interviewDrafts!=='object')data.interviewDrafts={};
+if(!Array.isArray(data.groupMessages))data.groupMessages=[];
+if(!data.timelineCheckV2){delete data.checked.order;data.timelineCheckV2=true;}
 const STOCK={
  scene:'https://images.pexels.com/photos/7511701/pexels-photo-7511701.jpeg?auto=compress&dpr=1&h=750&w=1260',
  alex:'https://images.pexels.com/photos/18966483/pexels-photo-18966483/free-photo-of-man-wearing-headphones-in-front-of-computer.jpeg?auto=compress&dpr=1&h=750&w=1260',
@@ -424,14 +461,109 @@ const scrambles=[
 function scrambleItem(s,i){const chosen=data.scramble[i]||[];const correct=chosen.join(',')===s.solution.join(',');const checked=!!data.checked['sc'+i];return `<div class="question"><p class="q-label">${i+1}.</p><div class="token-place">${chosen.length?chosen.map((id,j)=>`<button type="button" class="token" data-token-remove="${i}" data-position="${j}">${esc(s.tokens[id])}</button>`).join(''):'<span class="token-empty">Tap the words to build a question.</span>'}</div><div class="token-set">${s.tokens.map((w,j)=>chosen.includes(j)?'':`<button type="button" class="token" data-token-add="${i}" data-position="${j}">${esc(w)}</button>`).join('')}</div>${checked?`<p class="feedback ${correct?'good':''}">${correct?'Correct!':'Not quite. Tap a word to change its place.'}</p>`:''}</div>`}
 add('Put the Questions Together',4,4,()=>intro('Build the questions with the word tiles.')+scrambles.map(scrambleItem).join(''));
 // 07
-const roommateAnswers={
- Alex:{habits:'I usually work until six. I play Cyberpunk late at night and often lose track of time.',past:'Last year I lived with my brother. He hated my gaming hours.',guests:'I rarely invite friends over. We usually play online.',noise:'I like things quiet when I work. I can use headphones at night.',food:'I like snacks, but I forget to buy groceries.',chores:'I usually do the shopping. I do not like washing the dishes.',hobbies:'I am really into story-driven games and tech videos.',sleep:'I usually sleep around one or two in the morning.',privacy:'I prefer having my own space after work.'},
- Sophie:{habits:'I tend to read before bed. Sometimes I stay up late and keep reading.',past:'I lived with two roommates two years ago. We got along quite well.',guests:'My friends sometimes visit for a low-key film night.',noise:'I prefer quiet evenings, but I sometimes watch movies quite loudly.',food:'I like tea and snacks. I often forget to buy milk.',chores:'I usually clean the kitchen, but I sometimes forget about the mugs.',hobbies:'I love Harry Potter, Marvel, Supernatural and fanfiction.',sleep:'I usually sleep in at weekends.',privacy:'I need somewhere quiet to read.'},
- Mia:{habits:'I listen to music every day. Right now I am making our shared playlist.',past:'I lived with friends for three years. We sometimes argued about noise.',guests:'My friends come over for coffee now and then.',noise:'I sometimes play music early in the morning, but headphones are fine.',food:'I enjoy treating myself to good coffee and a tasty breakfast.',chores:'I often tidy the living room. I prefer to split the chores fairly.',hobbies:'I love live music, concerts and making playlists.',sleep:'I usually get up at eight, even at weekends.',privacy:'I respect private rooms. I always knock first.'}
+const chatTopics={
+ Alex:{
+  books:['I do not read many books, but I sometimes read game reviews.','I read a few articles about technology every week.'],
+  music:['I usually listen to game soundtracks. I keep the volume low at night.','I like background music when I work, but I prefer headphones.'],
+  sleep:['I usually go to bed at one or two. When I play Cyberpunk, I sometimes lose track of time.','On workdays I get about six hours of sleep. I know I should go to bed earlier.'],
+  work:['I work in IT. I usually finish at six, but this week I am working late.','Most of my job is at a computer. I like it, but I have a lot on my plate lately.'],
+  games:['Detroit: Become Human is one of my favourites. I love choosing different endings.','I am into Cyberpunk 2077, too. I usually play story-driven games by myself.'],
+  weekend:['I tend to stay in on Saturdays and play games. Sometimes I catch up on videos.','A low-key weekend is perfect for me. I like sleeping in and ordering food.'],
+  noise:['I wear headphones when I play at night. I do not want to wake anyone.','I need quiet when I work. If the music is loud, I usually ask someone to turn it down.'],
+  food:['I usually buy snacks and easy meals. I am not a great cook.','I often run out of milk. I need a shopping list so I remember the groceries.'],
+  chores:['I usually take out the rubbish and buy groceries. I am less good at the dishes.','I cleaned my desk last Sunday. It took a long time because I kept getting sidetracked.'],
+  guests:['I rarely invite people over. Most of my friends play games with me online.','Two friends visited me last month. We ordered pizza and played games quietly.'],
+  privacy:['I prefer being alone for an hour after work. Then I am happy to chat.','I always knock before entering someone else\'s room. Personal space is important.'],
+  past:['Last year I lived with my brother. He complained about my gaming hours.','I shared a room with my brother last year. We argued about who should clean it.'],
+  mornings:['I am usually tired in the morning. I need coffee before I start working.','I do not get up early on Sundays. I usually have a lie-in.'],
+  sharing:['I am happy to share the sofa and TV, but please ask before using my headset.','A separate shelf for each person sounds fair. I do not mind sharing snacks.'],
+  habits:['I usually work, play games and go to bed late. It is not very exciting!','I often zone out when I am tired. I am trying to put my phone away more often.']
+ },
+ Sophie:{
+  books:['I have a soft spot for Harry Potter, and I love reading fanfiction on AO3.','I keep most of my books on the shelf in my bedroom. I do not like lending them without asking.'],
+  music:['I often discover songs through fan edits. Some are iconic!','I like movie soundtracks, especially when I am reading.'],
+  sleep:['I sometimes stay up late reading AO3, but I am usually quiet.','I tend to sleep in on weekends. On weekdays I go to bed around eleven.'],
+  work:['I work during the day. In the evenings I just want to switch off.','I am quite busy this week. I am finishing a project and looking forward to Sunday.'],
+  games:['I play games sometimes, but I am more into books and TV shows.','I tried a story-driven game with a friend last month. It was surprisingly fun.'],
+  weekend:['I love a low-key day: tea, Harry Potter and a long fanfic.','I often invite one or two friends to watch Supernatural on Saturday.'],
+  noise:['I like quiet evenings. I can use headphones during a film if someone is sleeping.','I do not like loud music at midnight. I would rather read in peace.'],
+  food:['I drink a lot of tea and I am always looking for snacks.','I forgot to buy milk yesterday. Luckily, Mia had some in her cupboard.'],
+  chores:['I usually clean the kitchen, but I am always leaving mugs in the living room.','Yesterday I tidied the bookshelf, but I did not wash the mugs. I know, embarrassing!'],
+  guests:['My friends sometimes come over for a film night. There are usually only two or three of us.','Last Friday my friend visited. We watched Marvel and talked for a long time.'],
+  privacy:['I need a quiet corner for reading. I do not mind company after dinner.','Please do not take my books without asking. Some of them are difficult to replace.'],
+  past:['Two years ago I lived with two roommates. We got along quite well.','I lived in a smaller flat before. We had too little storage for all my books.'],
+  mornings:['I am not a morning person. I usually stay in bed with a book for a while.','At weekends I make tea first and then decide what to do.'],
+  sharing:['You can borrow my films, but please ask before taking a book.','I do not mind shared groceries, but we need to put things away.'],
+  habits:['I often read before bed. Sometimes I keep reading until two in the morning.','I am currently going through a Supernatural phase, so I watch it almost every evening.']
+ },
+ Mia:{
+  books:['I do not read as often as Sophie, but I enjoy a good story.','I sometimes read biographies of singers and musicians.'],
+  music:['I love Michael Jackson and Sergey Lazarev. I often go to concerts.','Right now I am making our apartment playlist. I want a few quieter songs for mornings.'],
+  sleep:['I usually get up at eight, even at weekends. I love quiet mornings.','I prefer going to bed before midnight. If I go to a concert, it is different.'],
+  work:['I am busy at work this week, but I still find time for music.','I often listen to a playlist while I am working. It helps me concentrate.'],
+  games:['I am not a big gamer, but I enjoy watching other people play.','Alex showed me Detroit last week. The story was better than I expected.'],
+  weekend:['I am usually up for a concert or a coffee with friends.','Some weekends I stay in, recharge and make a new playlist.'],
+  noise:['I sometimes play music too loudly. Tell me if it is annoying!','I can use headphones early in the morning. I do not want to wake everyone up.'],
+  food:['I love good coffee, fruit and a nice breakfast.','I enjoy cooking, but I prefer a tidy kitchen with enough space.'],
+  chores:['I usually tidy the living room. I think we should split the chores fairly.','Last Saturday I cleaned the bathroom while Alex was playing games.'],
+  guests:['My friends sometimes come over for coffee. We usually chat in the living room.','I invited five friends last month, but not all at the same time!'],
+  privacy:['I always knock before entering a bedroom. Everybody needs private space.','I respect other people\'s things. I would never borrow something without asking.'],
+  past:['I lived with two friends for three years. We sometimes argued about noise.','Last year I shared a flat near the city centre. It was smaller than this one.'],
+  mornings:['I often make coffee and play music in the morning. I can use headphones instead.','I normally get up earlier than Alex and Sophie.'],
+  sharing:['I think a shared shopping list is the easiest solution.','I am happy to share basic groceries if everyone pays their share.'],
+  habits:['I listen to music every day. Right now I am making our apartment playlist.','I like meeting friends, but sometimes I need a quiet evening to unwind.']
+ }
 };
-function interviewHtml(){return `<div class="pair" style="margin-bottom:13px"><label for="interview-person" class="small"><b>Talk to</b></label><select class="fill" id="interview-person" data-interview-person>${Object.keys(roommateAnswers).map(x=>`<option value="${x}" ${data.interviewPerson===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="chat" id="interviewChat">${(data.interview||[]).map(x=>`<div class="msg yours"><strong>YOU TO ${esc(x.person).toUpperCase()}</strong><p>${esc(x.question)}</p></div><div class="msg"><strong>${esc(x.person).toUpperCase()}</strong><p>${esc(x.reply)}</p></div>`).join('')}</div><form id="interviewForm" class="chat-composer" style="margin-top:14px"><input class="fill" style="flex:1;width:100%" type="text" name="question" placeholder="Why do you stay up late?" aria-label="Ask a roommate a question" required><button type="submit" class="btn">Ask</button></form>`}
+const interviewHints={
+ Alex:[['Bedtime','Why do you stay up late?'],['Games','What games do you like?'],['Cleaning','How often do you clean your room?'],['Neighbours','Are you noisy at night?'],['Food','What do you usually eat?'],['Before','Who did you live with last year?']],
+ Sophie:[['Weekend','What do you do at weekends?'],['Books','What do you like reading?'],['Guests','Do your friends come over often?'],['Cleaning','Who washes the mugs?'],['Noise','Do you like loud music?'],['Before','Where did you live before?']],
+ Mia:[['Music','What music do you like?'],['Morning','What time do you get up?'],['Groceries','Do you share groceries?'],['Chores','What chores do you do?'],['Guests','Do you invite friends?'],['Before','Did you like your old apartment?']]
+};
+const interviewGreeting={Alex:'Hey! I am Alex. Ask me about games, late nights, or living together.',Sophie:'Hi! I am Sophie. You can ask me about books, films, or house rules.',Mia:'Hello! I am Mia. Ask me about music, weekends, or sharing the apartment.'};
+function classifyQuestion(s){
+ const x=s.toLowerCase().replace(/[^a-z0-9\s']/g,' ');
+ if(/last year|ago|before|did you|used to|previous|old flat|old apartment/.test(x))return 'past';
+ if(/nois|loud|volume|headphone|quiet|disturb|wake anyone|wake everyone/.test(x))return 'noise';
+ if(/bed|sleep|stay up|late at night|midnight|what time.*night/.test(x))return 'sleep';
+ if(/get up|wake up|early|morning/.test(x))return 'mornings';
+ if(/chores|clean|tidy|dishes|mugs|housework|mess|laundry|rubbish|wash/.test(x))return 'chores';
+ if(/share|borrow|take.*things|own shelf|rules|pay.*share/.test(x))return 'sharing';
+ if(/food|eat|cook|grocer|milk|breakfast|snack|coffee|shopping list/.test(x))return 'food';
+ if(/guest|friend|visit|invite|come over|party/.test(x))return 'guests';
+ if(/privacy|private|personal|alone|space|room.*own/.test(x))return 'privacy';
+ if(/book|read|reading|fanfic|ao3|novel|draco|harry potter/.test(x))return 'books';
+ if(/music|song|singer|concert|playlist|sergey|michael jackson/.test(x))return 'music';
+ if(/game|gaming|cyberpunk|detroit|play/.test(x))return 'games';
+ if(/work|job|office|colleague/.test(x))return 'work';
+ if(/weekend|saturday|sunday|days off|free day/.test(x))return 'weekend';
+ if(/film|movie|marvel|harry potter|supernatural|fanfic|ao3|read|music|concert|song|hobb|free time|enjoy|love|like/.test(x))return 'habits';
+ if(/usually|often|always|routine|habit|what do you do/.test(x))return 'habits';
+ return 'unknown';
+}
+function interviewReply(person,question){
+ const topic=classifyQuestion(question);
+ if(topic==='unknown')return 'I am not sure what you mean. Could you ask about my routine, hobbies, friends, food or house rules?';
+ const responses=chatTopics[person][topic]||chatTopics[person].habits;
+ const answered=(data.interview||[]).filter(m=>m.person===person&&m.topic===topic).length;
+ if(answered>=responses.length)return `I think I answered that already. ${person==='Alex'?'Maybe ask me about chores or food.':person==='Sophie'?'What about my guests or the kitchen?':'You can ask me about guests or quiet hours.'}`;
+ return responses[answered];
+}
+function phoneMessage(who,copy,mine=false){return `<div class="phone-message ${mine?'mine':''}">${who?`<span class="who">${esc(who)}</span>`:''}${esc(copy)}</div>`}
+function interviewHtml(){
+ const person=chatTopics[data.interviewPerson]?data.interviewPerson:'Alex';
+ const history=(data.interview||[]).filter(m=>m.person===person);
+ const imgs={Alex:STOCK.alex,Sophie:STOCK.sophie,Mia:STOCK.mia};
+ return `<div class="phone" aria-label="Roommate messaging app">
+  <div class="phone-status"><span>9:41</span><span class="phone-status-icons" aria-hidden="true">●●● ▮</span></div>
+  <div class="phone-contacts" role="group" aria-label="Choose a roommate">${Object.keys(chatTopics).map(name=>`<button type="button" class="phone-contact ${person===name?'selected':''}" data-contact="${name}" aria-pressed="${person===name}"><img src="${imgs[name]}" alt=""><span>${name}</span></button>`).join('')}</div>
+  <div class="phone-head"><img src="${imgs[person]}" alt=""><div><strong>${person}</strong><small>Roommate chat</small></div></div>
+  <div class="phone-thread" id="interviewChat" role="log" aria-label="Chat with ${person}"><div class="phone-date">Today</div>${phoneMessage(person,interviewGreeting[person])}${history.map(m=>phoneMessage('You',m.question,true)+phoneMessage(person,m.reply)).join('')}</div>
+  <div class="phone-prompts"><div class="phone-prompts-label">Not sure what to ask? Tap a hint.</div><div class="prompt-chips">${interviewHints[person].map(([label,question])=>`<button type="button" class="prompt-chip" data-ask-hint="${esc(question)}">${esc(label)}</button>`).join('')}</div></div>
+  <form id="interviewForm" class="phone-compose"><input type="text" name="question" data-interview-draft="1" value="${esc(data.interviewDrafts[person]||'')}" placeholder="Ask ${person} a question..." aria-label="Message ${person}" autocomplete="off" required maxlength="260"><button class="phone-send" type="submit" aria-label="Send question">➤</button></form>
+ </div>`;
+}
 add('The Roommate Interview',4,5,()=>
- intro('Ask your future roommates real questions. They will answer you.')+
+ intro('Choose a roommate. Ask questions and find out what they are really like.')+
  interviewHtml()+
  block('Make it more polite',
  inp('r4pol1','1. Do you know','? (Why does Alex stay up so late?)','why Alex stays up so late','fill')+
@@ -447,7 +579,7 @@ const messages=[
  ['ALEX','Why do people <b>engage with content</b> like this? And who decides <b>in what order</b> the videos appear?'],
  ['MIA','I think it is <b>relatable</b>. My new playlist did not <b>live up to the hype</b>. One song <b>stood out</b>, but the rest were <b>overrated</b>. A real <b>letdown</b>.']
 ];
-function messagesHtml(){return `<div class="chat">${messages.map(x=>`<div class="msg"><strong>${x[0]}</strong><p>${x[1]}</p></div>`).join('')}${data.sentReply?`<div class="msg yours"><strong>YOU</strong><p>${esc(data.sentReply)}</p></div>`:''}</div>`}
+function messagesHtml(){return `<div class="chat">${messages.map(x=>`<div class="msg"><strong>${x[0]}</strong><p>${x[1]}</p></div>`).join('')}</div>`}
 add('Flat 404: The Group Chat',5,4,()=>
  intro(data.decisions.kitchen==='2'?'Friday evening. Nobody knows whose food is whose. Now the group chat is exploding with memes.':'Friday evening. Everyone is sending memes to the group chat.')+
  messagesHtml()+
@@ -460,18 +592,57 @@ add('Flat 404: The Group Chat',5,4,()=>
  ].map((x,i)=>q('r5q'+i,x[0],['Alex','Sophie','Mia'],['Alex','Sophie','Mia'].indexOf(x[1]))).join('')+checkButton())
 );
 // 09
-add('Reply to the Chat',5,2,()=>
- intro('You have 87 unread messages. Alex wants everyone to stop sending videos so late.')+
- block('Join the conversation',note('chat','Write a reply with an opinion and one follow-up question.','I think the edit is... Do you know who...?',2)+`<div class="checkline"><button type="button" class="btn secondary" data-send-chat>Send to chat</button></div>${data.sentReply?`<div class="msg yours" style="margin-top:13px"><strong>YOU</strong><p>${esc(data.sentReply)}</p></div>`:''}`)+
- block('What should happen now?',decisions('chat',[
- 'Make a separate chat for memes and use this one for important apartment messages.',
- 'Tell Alex he is being dramatic and should just mute the chat.',
- 'Send even more videos. The memes are too funny to stop.'
- ],[
- 'Everyone likes the idea. The important messages are now easier to find.',
- 'Alex stops replying. The others think this was a little unfair.',
- 'Sophie joins in immediately. The chat is now even louder.'
- ]))
+const groupStart=[
+ {who:'Alex',text:'Guys, I missed the shopping list because we sent 87 memes last night. Could we keep this chat for apartment stuff?'},
+ {who:'Sophie',text:'Oops. My Draco fan edit started it. I still want to share funny videos sometimes.'},
+ {who:'Mia',text:'We need a rule that works for everyone. What do you think?'}
+];
+const groupHints=[
+ ['Separate chats','Let\'s make one chat for memes and keep this one for important apartment messages.'],
+ ['Quiet hours','Can we stop sending memes late at night and use the chat for house messages?'],
+ ['Keep the memes','I think the memes are funny. Let\'s keep sending them here!']
+];
+function classifyGroupReply(s){
+ const x=s.toLowerCase();
+ if(/mute|dramatic|overreact|stop complain|complain too much|turn off.*notif|ignore.*notif/.test(x))return 1;
+ if(/more meme|keep sending|send more|funny.*keep|spam|no rules|don.t stop|don't stop/.test(x))return 2;
+ if(/separate|another chat|two chat|different chat|new group|new chat|only.*house|important.*message|quiet hours|stop sending.*late|stop.*at night|no.*videos.*night|after (9|10|11)|let.s stop|too many notifications|less spam|house rules|less notifications|respect|good idea|agree|sorry|apolog/.test(x))return 0;
+ return null;
+}
+function getGroupReactions(mode,index){
+ const variants={
+  0:[
+   [{who:'Alex',text:'Thank you! I can finally find our shopping list.'},{who:'Sophie',text:'A separate meme chat sounds good. I will send the edits there!'},{who:'Mia',text:'Perfect. This chat is for the flat, the other one is for fun.'}],
+   [{who:'Mia',text:'That sounds fair. We can all enjoy our evenings.'},{who:'Alex',text:'Good plan. I will stop muting the whole group.'}]
+  ],
+  1:[
+   [{who:'Alex',text:'I was just asking for a quiet night. I do not think that is dramatic.'},{who:'Sophie',text:'Maybe we should find a kinder solution.'}],
+   [{who:'Mia',text:'I understand both sides, but arguing about it will not help.'},{who:'Alex',text:'I still need to see the important messages.'}]
+  ],
+  2:[
+   [{who:'Sophie',text:'Haha, I found another iconic edit! Sending it now.'},{who:'Alex',text:'Please, I really need the shopping list. My phone is buzzing again.'}],
+   [{who:'Mia',text:'Okay, the memes are out of control now.'},{who:'Alex',text:'I am muting this chat for tonight.'}]
+  ],
+  neutral:[
+   [{who:'Mia',text:'Interesting! But what should we do about the 87 notifications?'},{who:'Alex',text:'I just want to find our apartment messages easily.'}],
+   [{who:'Sophie',text:'I see your point. Can we agree on a rule for late messages?'},{who:'Mia',text:'What would work for everyone?'}]
+  ]
+ };
+ return variants[mode===null?'neutral':mode][index%2];
+}
+function groupChatHtml(){
+ const thread=[...groupStart,...(data.groupMessages||[])];
+ return `<div class="phone" aria-label="Flat 404 group chat">
+ <div class="phone-status"><span>21:47</span><span class="phone-status-icons" aria-hidden="true">●●● ▮</span></div>
+ <div class="phone-head"><div class="group-avatar" aria-hidden="true">404</div><div><strong>Flat 404</strong><small>Alex, Sophie, Mia, You</small></div></div>
+ <div class="phone-thread" id="flatChatLog" role="log" aria-label="Flat 404 messages"><div class="phone-date">Friday</div>${thread.map(m=>phoneMessage(m.who,m.text,m.who==='You')).join('')}</div>
+ <div class="phone-prompts"><div class="phone-prompts-label">Choose a reply or write your own.</div><div class="prompt-chips">${groupHints.map(([label,copy])=>`<button type="button" class="prompt-chip" data-group-hint="${esc(copy)}">${esc(label)}</button>`).join('')}</div></div>
+ <form id="groupChatForm" class="phone-compose"><input type="text" name="message" data-group-draft="1" value="${esc(data.chatReply||'')}" placeholder="Reply to the group..." autocomplete="off" maxlength="350" required aria-label="Message the group"><button type="submit" class="phone-send" aria-label="Send message">➤</button></form>
+ </div>${data.decisions.chat!==undefined&&(data.groupMessages||[]).some(m=>m.who==='You')?`<p class="phone-state">${['The group agreed on a clearer rule.','Alex feels ignored.','The chat is getting even louder.'][Number(data.decisions.chat)]}</p>`:''}`;
+}
+add('Reply to the Chat',5,4,()=>
+ intro('Alex missed an important message. The group is asking what to do.')+
+ groupChatHtml()
 );
 // Bonus round: a knock at the door
 add('The Wrong Delivery',5,3,()=>
@@ -513,7 +684,7 @@ const events=[
  'Sophie accidentally knocked over her tea.',
  'The speaker suddenly started playing music.'
 ];
-function timeline(){return `<p class="timeline-hint">Drag the events into the correct order. On a keyboard, use ↑ or ↓ while a card is focused.</p><div class="order-list" id="orderList">${data.eventOrder.map((id,i)=>`<div class="order-item" tabindex="0" role="listitem" data-event-id="${id}" aria-label="${esc(events[id])}"><span class="order-dots" aria-hidden="true">⠿</span><span class="order-index">${i+1}</span><div class="ordertext">${events[id]}</div></div>`).join('')}</div>${data.checked.order?`<p class="feedback ${data.eventOrder.join(',')==='1,4,3,0,2'?'good':''}" role="status">${data.eventOrder.join(',')==='1,4,3,0,2'?'Correct order!':'Not quite. Drag the cards again.'}</p>`:''}`}
+function timeline(){const right=data.eventOrder.join(',')==='1,4,3,0,2';return `<p class="timeline-hint">Drag the events into the correct order. On a keyboard, use ↑ or ↓ while a card is focused.</p><div class="order-list" id="orderList">${data.eventOrder.map((id,i)=>`<div class="order-item" tabindex="0" role="listitem" data-event-id="${id}" aria-label="${esc(events[id])}"><span class="order-dots" aria-hidden="true">⠿</span><span class="order-index">${i+1}</span><div class="ordertext">${events[id]}</div></div>`).join('')}</div><div class="timeline-check"><button type="button" class="btn" data-check-timeline>CHECK</button><span class="feedback ${right?'good':''}" role="status">${data.checked.order?(right?'Correct! All events are in the right order.':'Not quite. Move the cards and try again.'):''}</span></div>`}
 add('What Happened Next?',6,4,()=>
  intro('Put the events in the order they happened. Then decide how to respond.')+
  block('The Timeline',timeline())+
@@ -604,7 +775,7 @@ function render(preserveScroll=false){
 function closeMenu(){document.getElementById('sidebar').classList.remove('open');document.getElementById('scrim').classList.remove('visible');document.getElementById('menuToggle').setAttribute('aria-expanded','false')}
 function go(n){data.page=n;closeMenu();playSound('flip');render()}
 function checkScramble(i){const item=scrambles[i],a=data.scramble[i]||[];if(a.length===item.tokens.length){data.checked['sc'+i]=true;playSound(a.join(',')===item.solution.join(',')?'good':'bad')}else delete data.checked['sc'+i]}
-function moveOrder(a,b){if(a===b||a<0||b<0||a>=data.eventOrder.length||b>=data.eventOrder.length)return;const next=[...data.eventOrder],v=next.splice(a,1)[0];next.splice(b,0,v);data.eventOrder=next;data.checked.order=true;playSound(next.join(',')==='1,4,3,0,2'?'good':'flip');save();render(true)}
+function moveOrder(a,b){if(a===b||a<0||b<0||a>=data.eventOrder.length||b>=data.eventOrder.length)return;const next=[...data.eventOrder],v=next.splice(a,1)[0];next.splice(b,0,v);data.eventOrder=next;delete data.checked.order;playSound('flip');save();render(true)}
 // Dragging works with mouse, touch and pen; keyboard uses arrow keys.
 let drag=null;
 document.addEventListener('pointerdown',e=>{
@@ -633,12 +804,14 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('change',ev=>{
  const el=ev.target;
  if(el.dataset.answer){const id=el.dataset.answer;data.answers[id]=el.value;delete data.checked[id];save();if(el.tagName==='SELECT'||el.type==='radio')verify(id,true);return}
- if(el.dataset.interviewPerson){data.interviewPerson=el.value;save();return}
+ 
 });
 document.addEventListener('input',ev=>{
  const el=ev.target;
  if(el.dataset.answer){const id=el.dataset.answer;data.answers[id]=el.value;delete data.checked[id];save();el.classList.remove('correct','incorrect');const label=el.closest('[data-qid]')?.querySelector('[data-result]');if(label){label.textContent='';label.classList.remove('good')}return}
  if(el.dataset.note){data.notes[el.dataset.note]=el.value;save();return}
+ if(el.dataset.interviewDraft){data.interviewDrafts[data.interviewPerson]=el.value;save();return}
+ if(el.dataset.groupDraft){data.chatReply=el.value;save();return}
 });
 document.addEventListener('click',ev=>{
  const t=ev.target.closest('button');if(!t)return;
@@ -651,13 +824,31 @@ document.addEventListener('click',ev=>{
  if(t.dataset.tokenAdd!==undefined){const i=Number(t.dataset.tokenAdd),pos=Number(t.dataset.position),a=data.scramble[i]||[];if(!a.includes(pos))data.scramble[i]=[...a,pos];checkScramble(i);save();render(true);return}
  if(t.dataset.tokenRemove!==undefined){const i=Number(t.dataset.tokenRemove),pos=Number(t.dataset.position),a=data.scramble[i]||[];data.scramble[i]=a.filter((_,idx)=>idx!==pos);checkScramble(i);save();render(true);return}
  if(t.dataset.chore!==undefined){const i=Number(t.dataset.chore);data.chore[i]=t.dataset.person;playSound('flip');save();render(true);return}
- if(t.hasAttribute('data-send-chat')){const v=(data.notes.chat||'').trim();if(v){data.sentReply=v;playSound('tap');save();render(true)}return}
+ if(t.dataset.contact){data.interviewPerson=t.dataset.contact;save();playSound('tap');render(true);document.getElementById('interviewChat')?.scrollTo(0,999999);return}
+ if(t.dataset.askHint){const input=document.querySelector('#interviewForm input[name=question]');if(input){input.value=t.dataset.askHint;data.interviewDrafts[data.interviewPerson]=input.value;save();input.focus()}return}
+ if(t.dataset.groupHint){const input=document.querySelector('#groupChatForm input[name=message]');if(input){input.value=t.dataset.groupHint;data.chatReply=input.value;save();input.focus()}return}
+ if(t.hasAttribute('data-check-timeline')){data.checked.order=true;const right=data.eventOrder.join(',')==='1,4,3,0,2';playSound(right?'good':'bad');save();render(true);return}
+
 });
-function classifyQuestion(s){const x=s.toLowerCase();if(/last year|ago|when did|did you live|used to|before/.test(x))return 'past';if(/chores|clean|tidy|dishes|mugs|housework|mess/.test(x))return 'chores';if(/food|eat|cook|grocer|milk|breakfast|snack/.test(x))return 'food';if(/sleep|bed|wake|late|morning|night/.test(x))return 'sleep';if(/guest|friend|visit|invite|come over/.test(x))return 'guests';if(/nois|loud|quiet|headphone|volume/.test(x))return 'noise';if(/hobb|free time|fanfic|game|music|like|love|enjoy|what.*do/.test(x))return 'hobbies';if(/privacy|private|personal|alone|space/.test(x))return 'privacy';return 'habits'}
 document.addEventListener('submit',ev=>{
- if(ev.target.id!=='interviewForm')return;ev.preventDefault();const input=ev.target.elements.question,question=input.value.trim();if(!question)return;
- const person=data.interviewPerson,topic=classifyQuestion(question),reply=roommateAnswers[person][topic];data.interview.push({person,question,reply});playSound('flip');save();render(true);
- const chat=document.getElementById('interviewChat');chat?.scrollIntoView({block:'nearest',behavior:'smooth'});
+ if(ev.target.id==='interviewForm'){
+  ev.preventDefault();const input=ev.target.elements.question,question=input.value.trim();if(!question)return;
+  const person=data.interviewPerson,topic=classifyQuestion(question),reply=interviewReply(person,question);
+  data.interview.push({person,question,topic,reply});data.interviewDrafts[person]='';playSound('flip');save();render(true);
+  const chat=document.getElementById('interviewChat');if(chat)chat.scrollTop=chat.scrollHeight;
+  document.querySelector('#interviewForm input')?.focus();return;
+ }
+ if(ev.target.id==='groupChatForm'){
+  ev.preventDefault();const input=ev.target.elements.message,reply=input.value.trim();if(!reply)return;
+  const mode=classifyGroupReply(reply);
+  const previous=(data.groupMessages||[]).filter(m=>m.who==='You').length;
+  data.groupMessages.push({who:'You',text:reply});
+  data.groupMessages.push(...getGroupReactions(mode,previous));
+  if(mode!==null)data.decisions.chat=String(mode);
+  data.chatReply='';playSound('flip');save();render(true);
+  const chat=document.getElementById('flatChatLog');if(chat)chat.scrollTop=chat.scrollHeight;
+  document.querySelector('#groupChatForm input')?.focus();return;
+ }
 });
 document.getElementById('prev').addEventListener('click',()=>go(data.page-1));
 document.getElementById('next').addEventListener('click',()=>go(data.page+1));
