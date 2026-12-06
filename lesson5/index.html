@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3efed">
+<title>Roommate Roulette | Kristina</title>
+<style>
+:root{
+ --bg:#f3efed;--paper:#f8f5f3;--soft:#efe9e9;--soft2:#ebe4e6;
+ --ink:#302a30;--muted:#6d666b;--faint:#867e83;--line:#dcd3d5;
+ --plum:#70596c;--plum-dark:#473744;--active:#e8dfe5;
+ --good:#426c53;--bad:#9d4e5e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Segoe UI",Tahoma,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #977a91;outline-offset:3px}
+a{color:var(--plum)}
+h1,h2,h3,p{margin-top:0}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.header-inner{margin:auto;max-width:1060px;display:flex;justify-content:space-between;align-items:center;padding:13px 28px;gap:14px}
+.brand{font-size:15px;letter-spacing:.025em;font-weight:800;white-space:nowrap;line-height:1.3}
+.header-right{display:flex;align-items:center;gap:13px;min-width:0}
+.pagecount{font-size:14px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.jump{font-size:14px;padding:8px 26px 8px 10px;max-width:245px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+main{max-width:1000px;padding:36px 36px 58px;margin:0 auto}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.round-no{color:var(--plum);font-size:13px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
+.duration{font-size:13px;color:var(--faint)}
+h1{font-size:clamp(31px,4.2vw,47px);letter-spacing:-.04em;line-height:1.13;font-weight:750;margin:0 0 25px}
+h2{font-size:23px;letter-spacing:-.025em;font-weight:700;line-height:1.3;margin:0 0 12px}
+h3{font-size:19px;line-height:1.3;margin:0 0 7px;font-weight:700}
+p{margin-bottom:13px}
+.lead{font-size:19px;color:#494047;line-height:1.55;margin-bottom:20px}
+.muted{color:var(--muted)}
+.small{font-size:15px}.tiny{font-size:13px;color:var(--faint)}
+strong,b{font-weight:750}
+.article{font-size:19px;line-height:1.8}
+.article p{margin-bottom:15px}
+.article p:last-child{margin-bottom:0}
+.stage-block{border-top:1px solid var(--line);padding-top:23px;margin-top:27px}
+.stage-block:first-child{border-top:0;margin-top:0;padding-top:0}
+hr{height:1px;background:var(--line);border:0;margin:23px 0}
+.avatar{display:grid;place-items:center;flex:none;width:106px;min-height:118px;border-radius:10px;font:700 45px/1 Georgia,serif;color:#4e3e49;border:1px solid #d5c9d0}
+.avatar.alex{background:#dcd5d8}.avatar.sophie{background:#e8dadd}.avatar.mia{background:#e4d8d1}
+.person{display:flex;align-items:flex-start;gap:20px;border-top:1px solid var(--line);padding:21px 0}
+.person:first-child{border-top:0;padding-top:0}
+.person p{font-size:17px;margin:0;line-height:1.73}
+.person h3{margin-bottom:6px}
+.person .person-meta{font-size:14px;font-weight:600;color:var(--plum);margin-bottom:8px}
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:19px 21px}
+.note p:last-child{margin-bottom:0}
+.inventory{width:100%;border-collapse:collapse;font-size:17px;table-layout:auto}
+.inventory th,.inventory td{padding:10px 10px 10px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.inventory td:last-child,.inventory th:last-child{text-align:right;padding-right:2px}
+.inventory thead th{color:var(--plum);font-size:14px;font-weight:750}
+.inventory tr:last-child td{border-bottom:0}
+.table-scroll{overflow:auto}
+.question{padding:16px 0;border-bottom:1px solid var(--line)}
+.question:first-child{padding-top:0}
+.question:last-child{border-bottom:0}
+.q-label{display:block;font-weight:650;font-size:18px;line-height:1.5;margin:0 0 10px}
+.opt-group{display:grid;gap:7px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px 13px;font-size:17px;line-height:1.45;cursor:pointer}
+.opt:has(input:checked){background:var(--active);border-color:#aa92a4}
+.opt input{margin-top:5px;accent-color:var(--plum);min-width:16px;min-height:16px}
+.opt.good{border-color:#9bb39f;background:#e8f0e9}
+.opt.bad{border-color:#c89aa2;background:#f3e7e8}
+.feedback{margin:7px 0 0;font-size:14px;color:var(--bad);font-weight:650}
+.feedback.good{color:var(--good)}
+.checkline{display:flex;gap:12px;justify-content:flex-end;align-items:center;margin-top:18px;flex-wrap:wrap}
+.result-note{font-size:14px;color:var(--muted)}
+.btn{appearance:none;display:inline-flex;justify-content:center;align-items:center;gap:6px;border:1px solid var(--plum-dark);background:var(--plum-dark);color:#f7f3f3;border-radius:9px;padding:10px 17px;font-size:15px;font-weight:650;line-height:1.3;text-decoration:none}
+.btn:hover{background:#624a5c}
+.btn.secondary{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btn.secondary:hover{background:var(--soft)}
+.btn.smallbtn{padding:6px 10px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.single-line{padding:12px 0;border-bottom:1px solid var(--line);font-size:18px;line-height:2.1}
+.single-line:last-child{border-bottom:0}
+.fill{width:min(230px,75%);max-width:100%;background:var(--paper);border:1px solid #cfc3c9;border-radius:7px;padding:7px 10px;font-size:17px;color:var(--ink);min-height:42px;vertical-align:middle;margin:2px 3px}
+.fill.smfill{width:min(155px,75%)}
+.fill.correct{background:#e7efe8;border-color:#94af9d}.fill.incorrect{background:#f4e8e9;border-color:#bf969f}
+.answerline{font-size:14px;color:var(--bad);margin:2px 0 7px;font-weight:650}
+.sentence-blank{display:inline-block;vertical-align:middle;width:min(205px,70vw);background:var(--paper);border:1px solid #cfc3c9;border-radius:7px;padding:7px 9px;margin:3px 4px;line-height:1.25;color:var(--ink);font-size:16px}
+.sentence-blank.correct{background:#e7efe8;border-color:#94af9d}.sentence-blank.incorrect{background:#f4e8e9;border-color:#bf969f}
+.written{width:100%;border:1px solid #cec3c8;border-radius:10px;background:var(--paper);font-size:17px;min-height:82px;padding:12px 13px;resize:vertical;color:var(--ink)}
+.written-short{min-height:52px}
+.prompt-row{margin-bottom:18px}
+.prompt-row label{display:block;font-size:17px;font-weight:650;margin-bottom:6px}
+.choices{display:grid;gap:9px;margin:14px 0}
+.decision{display:flex;align-items:flex-start;gap:13px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:14px 15px;color:var(--ink);font-size:17px;line-height:1.5}
+.decision:hover{border-color:#bba9b5;background:var(--soft)}
+.decision.selected{background:var(--active);border-color:#a98da1}
+.letter{font-weight:800;color:var(--plum);width:23px;flex:none}
+.consequence{margin:13px 0 0;padding:13px 0 0;border-top:1px solid var(--line);font-size:16px;color:var(--plum-dark)}
+.chat{display:grid;gap:13px;max-width:760px}
+.msg{background:var(--soft);border-radius:10px;padding:13px 16px;font-size:17px;line-height:1.62}
+.msg strong{font-size:13px;color:var(--plum);letter-spacing:.035em;display:block;margin-bottom:5px}
+.msg p{margin:0}
+.msg.yours{background:var(--active);margin-left:7%}
+.chat-composer{display:flex;gap:9px;align-items:stretch}
+.chat-composer textarea{min-height:55px;max-height:100px;flex:1}
+.chat-composer button{align-self:flex-end}
+.chapter-steps{font-size:16px;color:var(--muted);margin:12px 0}
+.token-set{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0 14px}
+.token{border:1px solid var(--line);background:var(--paper);padding:7px 11px;border-radius:8px;color:var(--ink);font-size:16px}
+.token:hover{background:var(--active)}
+.token-place{min-height:50px;border-bottom:1px solid #bcaeb6;display:flex;flex-wrap:wrap;gap:7px;padding:5px 0;margin-bottom:9px}
+.token-place .token{background:var(--active)}
+.token-empty{font-size:15px;color:var(--faint);padding:8px 0}
+.order-list{display:grid;gap:8px}
+.order-item{display:flex;align-items:center;gap:11px;background:var(--paper);border:1px solid var(--line);padding:12px 13px;border-radius:9px}
+.order-item .ordertext{flex:1;font-size:17px;line-height:1.45}
+.order-index{font-size:13px;font-weight:700;color:var(--plum);min-width:20px}
+.order-ctrl{padding:3px 10px;font-size:19px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);line-height:1.4}
+.order-ctrl:disabled{opacity:.3;cursor:default}
+.score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:640px;margin:20px 0}
+.score-item{border-top:1px solid var(--line);padding:12px 0}
+.score-item b{display:block;font-size:27px;font-weight:750}
+.score-item span{font-size:15px;color:var(--muted)}
+.ending{font-family:Georgia,"Times New Roman",serif;font-size:30px;font-weight:700;line-height:1.25;margin:18px 0 12px}
+.clues{margin:12px 0;padding-left:22px;font-size:17px}.clues li{margin:5px 0}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.footer-pages{color:var(--faint);font-size:14px}
+.pair{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media (max-width:740px){body{font-size:17px}.header-inner{padding:10px 15px;gap:8px}.brand{font-size:13px}.header-right{gap:7px}.jump{max-width:150px;min-width:0;font-size:13px;padding:7px}.pagecount{font-size:12px}main{padding:24px 17px 40px}.person{gap:13px}.person .avatar{width:76px;min-height:90px;font-size:35px}.person p{font-size:16px}.two-col{grid-template-columns:1fr}h1{font-size:32px}.article{font-size:17px}.q-label{font-size:17px}.opt{font-size:16px}.note{padding:14px 15px}.inventory{font-size:15px}.btn{padding:10px 12px;font-size:14px}.msg{font-size:16px;padding:11px 12px}.single-line{font-size:17px}.sentence-blank{width:min(180px,64vw)}.chat-composer{flex-direction:column}.chat-composer button{align-self:flex-end}}
+@media (max-width:420px){.brand{max-width:132px;white-space:normal}.jump{max-width:130px}.pagecount{display:none}.order-ctrl{padding:2px 7px}.person .avatar{width:62px;min-height:80px;font-size:28px}.score-grid{gap:8px}}
+</style>
+
+<style id="interactive-revision">
+:root{--bg:#f1ece9;--paper:#f8f3f0;--soft:#ece5e3;--soft2:#e8dfe1;--ink:#332b30;--muted:#6d6065;--line:#d8cdcf;--plum:#76566b;--active:#e7dce2;--good:#416d53;--bad:#9d4c55}
+body{font-family:Tahoma,"Trebuchet MS",Verdana,sans-serif;background:var(--bg)}
+body:has(.sidebar.open){overflow:hidden}
+#app{display:flex;min-height:100vh;align-items:stretch}
+.sidebar{width:242px;flex:0 0 242px;height:100vh;position:sticky;top:0;display:flex;flex-direction:column;background:#eee7e5;border-right:1px solid var(--line);z-index:25}
+.sidebar .brand{white-space:normal;padding:27px 19px 24px;font-size:15px;letter-spacing:0}
+.sidebar nav{padding:0 11px 20px;overflow:auto;flex:1;scrollbar-width:thin}
+.navitem{width:100%;display:flex;align-items:center;gap:11px;text-align:left;border:0;border-radius:8px;background:transparent;color:#655c61;padding:10px 11px;margin:2px 0;font:15px/1.3 Tahoma,"Trebuchet MS",sans-serif;cursor:pointer}
+.navitem:hover{background:#e8dfe1}.navitem.active{background:#ddcfd8;color:#352a34;font-weight:700}
+.navnum{font-size:12px;min-width:28px;height:27px;border:1px solid #d4c5cc;border-radius:6px;display:grid;place-items:center;color:#71616c}
+.navitem.active .navnum{background:#705569;color:#f8f0f3;border-color:#705569}
+.navitem.seen:not(.active) .navnum{border-color:#b9adb4}
+.maincolumn{flex:1;min-width:0}
+header{position:relative;top:auto;background:transparent;border:0}
+.header-inner{max-width:980px;padding:19px 30px 0;justify-content:flex-end}
+.header-inner .brand{display:none}
+.header-right{gap:15px}
+.jump{display:none}
+.sound-toggle{border:1px solid var(--line);background:#eee7e5;color:var(--muted);border-radius:8px;font-size:13px;font-weight:650;padding:7px 10px}
+.mobile-toggle{display:none;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-size:15px;padding:8px 12px}
+.scrim{display:none}
+main{max-width:940px;padding:26px 35px 53px}
+.stage-block{padding-top:21px;margin-top:24px}
+.btn{border-radius:8px}.btn:focus-visible{outline-offset:3px}
+.q-label{font-size:17px}.opt{padding:10px 12px;border-color:#d6c9ce}
+.opt.good{background:#e3ece5;border-color:#8da996}
+.opt.bad{background:#f2e3e5;border-color:#c4909b}
+.feedback{margin:5px 0 0}.feedback.good{color:var(--good)}
+.checkline:empty{display:none}
+.entry{display:inline-flex;align-items:stretch;vertical-align:middle;position:relative;margin:3px 4px;max-width:min(310px,78vw)}
+.entry input.fill{margin:0;padding:7px 37px 7px 10px;width:210px;max-width:100%;height:44px;background:var(--paper);border-color:#c5b7bf}
+.entry input.fill.smfill{width:150px}
+.entry .verify{position:absolute;right:4px;top:4px;width:34px;height:36px;border:0;border-radius:6px;background:#d9cbd4;color:#493b47;font:700 20px Georgia,serif;display:grid;place-items:center}
+.entry .verify:hover{background:#cbb6c3}
+.entry .verify:focus-visible{outline:2px solid #705569;outline-offset:0}
+.entry .fill.correct{background:#e2eee5;border-color:#8da996}
+.entry .fill.incorrect{background:#f2e3e5;border-color:#bc8c97}
+.inline-result{font:650 13px/1.5 Tahoma,sans-serif;color:var(--bad);white-space:nowrap;margin-left:4px}
+.inline-result.good{color:var(--good)}
+.sentence-blank{background:var(--paper);border-color:#c5b7bf;min-width:130px}
+.sentence-blank.correct{background:#e2eee5;border-color:#8da996}
+.sentence-blank.incorrect{background:#f2e3e5;border-color:#bc8c97}
+.scene{width:100%;border-radius:11px;background:#e4dad9;overflow:hidden;margin-bottom:22px;border:1px solid var(--line)}
+.scene img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover}
+.avatar{background:transparent!important;border:0;width:92px;height:109px;min-height:109px;border-radius:10px;overflow:hidden}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.person{gap:18px;padding:17px 0}.person p{font-size:16px;line-height:1.65}
+.room-grid,.object-grid,.chore-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:16px 0}
+.room-tile,.object-tile,.chore-tile,.stats-person{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:17px;min-width:0}
+.room-tile{min-height:175px;cursor:pointer;text-align:left;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between}
+.room-tile.active{background:#e8dce2;border-color:#b69ba9}
+.room-tile .room-pic{height:108px;width:100%;display:block;object-fit:cover;border-radius:8px}
+.room-tile b,.object-tile b,.chore-tile b{font-size:17px;display:block;margin:7px 0 4px}
+.room-tile small,.object-tile small,.chore-tile small{font-size:14px;color:var(--muted);line-height:1.4;display:block}
+.room-detail{font-size:16px;min-height:44px;margin:10px 0;color:var(--plum-dark)}
+.object-tile{padding:13px}.object-art{height:94px;display:grid;place-items:center;background:#eae0df;border-radius:8px;margin-bottom:9px}
+.object-art svg{height:84px;max-width:95%;width:150px}
+.object-tile .opt-group{grid-template-columns:1fr;gap:4px}
+.object-tile .opt{padding:7px 9px;font-size:15px}
+.stats-list{display:grid;gap:10px;margin:17px 0}
+.stats-person{display:flex;gap:16px;align-items:center}
+.stats-person .mini{width:68px;flex:0 0 68px;height:84px;border-radius:8px;overflow:hidden}
+.stats-person .mini img{width:100%;height:100%;object-fit:cover;display:block}
+.stats-info{flex:1;min-width:0}.stats-info>strong{font-size:17px}
+.statline{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.statline span{display:inline-flex;background:#e8dfe0;padding:4px 8px;border-radius:5px;font-size:13px;color:#564a51}
+.msg{background:#e9e1df}.msg.yours{background:#e2d5df}
+.chat{gap:10px}.msg p{line-height:1.58}.msg strong{font-size:12px}
+.prompt-row .written{background:var(--paper)}
+.order-item{touch-action:none;user-select:none;cursor:grab;transition:background .12s,border .12s;background:var(--paper)}
+.order-item.dragging{cursor:grabbing;z-index:2;position:relative;opacity:.88;background:#e8dce2;transition:none}
+.order-item.drop-target{border:2px dashed #876b7d;background:#e8dce2}
+.order-dots{display:block;width:15px;color:#806c79;flex:0 0 15px;letter-spacing:-3px;line-height:.7;font-size:21px;font-weight:800}
+.order-list{margin:14px 0}.order-ctrl{display:none}.order-item .ordertext{pointer-events:none}
+.reaction-line{font-size:16px;color:#65505d;margin:9px 0 0}
+.smallprompt{color:var(--muted);font-size:14px;margin:6px 0}
+.chore-tile .dec-mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chore-tile .dec-mini button{font:650 14px Tahoma,sans-serif;padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:#eee6e6;color:var(--ink)}
+.chore-tile .dec-mini button.selected{background:#dbcbd5;border-color:#a98c9d}
+.chore-tile .reaction{font-size:13px;color:var(--plum-dark);margin:7px 0 0}
+.coin-scene{border:1px solid var(--line);border-radius:10px;background:#e9dfdd;padding:18px;margin:14px 0}
+.coin-scene p:last-child{margin-bottom:0}
+.timeline-hint{font-size:14px;color:var(--muted)}
+.score-grid{max-width:650px}.score-item{border-color:var(--line)}
+.ending{font-family:Georgia,"Times New Roman",serif}
+@media (max-width:860px){.sidebar{width:215px;flex-basis:215px}main{padding:23px 24px 44px}.header-inner{padding:14px 24px 0}}
+@media (max-width:700px){body{font-size:17px}.sidebar{position:fixed;left:0;top:0;transform:translateX(-104%);height:100dvh;width:285px;max-width:85vw;transition:transform .19s ease;z-index:99}.sidebar.open{transform:translateX(0)}.scrim.visible{display:block;position:fixed;inset:0;background:#29202772;z-index:96}.header-inner{justify-content:space-between;padding:11px 15px 3px}.mobile-toggle{display:inline-flex}.header-inner .brand{display:none}main{padding:14px 16px 38px}.person{gap:12px}.person .avatar{width:79px;height:94px;min-height:94px}.person p{font-size:15px}.room-grid,.object-grid,.chore-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.room-tile,.object-tile,.chore-tile{padding:11px;min-height:auto}.room-tile .room-pic{height:56px}.room-tile b,.object-tile b,.chore-tile b{font-size:15px}.room-tile small,.object-tile small,.chore-tile small{font-size:13px}.stats-person{padding:13px}.article{font-size:17px}.opt{font-size:16px}.single-line{font-size:17px}.entry .fill{width:156px!important}.sentence-blank{min-width:118px;max-width:210px}.chat-composer{flex-direction:row}.chat-composer button{align-self:stretch}.scene svg{max-height:200px}}
+@media (max-width:420px){.room-grid,.object-grid,.chore-grid{grid-template-columns:1fr 1fr}.object-tile .opt{font-size:14px;padding:7px}.stats-person{gap:10px}.stats-person .mini{width:58px;flex-basis:58px}.statline span{font-size:12px}.entry .fill{width:134px!important}.inline-result{font-size:12px}.order-item{padding:10px 9px}.order-item .ordertext{font-size:15px}}
+</style>
+
+</head>
+<body>
+<div id="app">
+<aside id="sidebar" class="sidebar" aria-label="Lesson menu"><div class="brand">ROOMMATE ROULETTE</div><nav id="sideNav"></nav></aside>
+<div class="scrim" id="scrim"></div>
+<div class="maincolumn"><header><div class="header-inner"><button class="mobile-toggle" type="button" id="menuToggle" aria-controls="sidebar" aria-expanded="false">☰ Menu</button><div class="header-right"><button type="button" class="sound-toggle" id="soundToggle" aria-label="Toggle sound effects">Sound on</button></div></div></header>
+<main><div id="lesson" aria-live="polite"></div><footer><button type="button" class="btn secondary" id="prev">← Back</button><span class="footer-pages" id="footerCount"></span><button type="button" class="btn" id="next">Next →</button></footer></main></div></div>
+
+<script>
+'use strict';
+const KEY='ng-kristina-bonus-roommate-roulette-v2';
+const BASE={page:0,answers:{},checked:{},decisions:{},notes:{},visited:{},scramble:{},eventOrder:[0,1,2,3,4],interview:[],interviewPerson:'Alex',chatReply:'',sentReply:'',favorites:'Sophie',lease:'rules',room:'living',chore:{},sound:true};
+let data=structuredClone(BASE);
+try {const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object') data={...data,...saved,answers:{...data.answers,...saved.answers},checked:{...data.checked,...saved.checked},decisions:{...data.decisions,...saved.decisions},notes:{...data.notes,...saved.notes},visited:{...data.visited,...saved.visited},scramble:{...data.scramble,...saved.scramble}};}catch(e){}
+if(!data.chore)data.chore={};
+const STOCK={
+ scene:'https://images.pexels.com/photos/7511701/pexels-photo-7511701.jpeg?auto=compress&dpr=1&h=750&w=1260',
+ alex:'https://images.pexels.com/photos/18966483/pexels-photo-18966483/free-photo-of-man-wearing-headphones-in-front-of-computer.jpeg?auto=compress&dpr=1&h=750&w=1260',
+ sophie:'https://images.pexels.com/photos/7128669/pexels-photo-7128669.jpeg?auto=compress&dpr=1&h=750&w=1260',
+ mia:'https://images.pexels.com/photos/6863625/pexels-photo-6863625.jpeg?auto=compress&dpr=1&h=750&w=1260',
+ rooms:{
+  living:'https://images.pexels.com/photos/7511701/pexels-photo-7511701.jpeg?auto=compress&dpr=1&h=750&w=1260',
+  kitchen:'https://images.pexels.com/photos/36098090/pexels-photo-36098090/free-photo-of-cozy-home-mini-kitchen-interior-design.jpeg?auto=compress&dpr=1&h=750&w=1260',
+  bed:'https://images.pexels.com/photos/7511704/pexels-photo-7511704.jpeg?auto=compress&dpr=1&h=750&w=1260'
+ },
+ endings:{
+  good:'https://images.pexels.com/photos/7511701/pexels-photo-7511701.jpeg?auto=compress&dpr=1&h=750&w=1260',
+  drama:'https://images.pexels.com/photos/5570222/pexels-photo-5570222.jpeg?auto=compress&dpr=1&h=750&w=1260',
+  chaos:'https://images.pexels.com/photos/5102904/pexels-photo-5102904.jpeg?auto=compress&dpr=1&h=750&w=1260'
+ }
+};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+const esc=(x)=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=(x)=>String(x??'').trim().toLowerCase().replace(/[‘’]/g,"'").replace(/[.!?]/g,'').replace(/\s+/g,' ');
+
+let audioContext=null;
+function playSound(kind='tap'){
+ if(!data.sound)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  if(!audioContext)audioContext=new AC();
+  if(audioContext.state==='suspended')audioContext.resume();
+  const t=audioContext.currentTime;
+  const tones=kind==='good'?[[620,.0,.08],[880,.085,.12]]:kind==='bad'?[[310,0,.09],[245,.11,.14]]:kind==='flip'?[[510,0,.045],[710,.053,.055]]:[[430,0,.04]];
+  tones.forEach(([hz,delay,dur])=>{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sine';o.frequency.setValueAtTime(hz,t+delay);g.gain.setValueAtTime(.0001,t+delay);g.gain.exponentialRampToValueAtTime(.07,t+delay+.01);g.gain.exponentialRampToValueAtTime(.0001,t+delay+dur);o.connect(g);g.connect(audioContext.destination);o.start(t+delay);o.stop(t+delay+dur+.01)});
+ }catch(_e){}
+}
+function portrait(type){
+ const labels={alex:'Alex portrait',sophie:'Sophie portrait',mia:'Mia portrait'};
+ return `<img src="${STOCK[type]||STOCK.alex}" alt="${labels[type]||'Roommate portrait'}" loading="lazy" referrerpolicy="no-referrer">`;
+}
+const sceneArt=`<div class="scene"><img src="${STOCK.scene}" alt="Shared apartment living room" loading="eager" referrerpolicy="no-referrer"></div>`;
+function roomArt(type){
+ const labels={living:'Living room photo',kitchen:'Kitchen photo',bed:'Bedroom photo'};
+ return `<img class="room-pic" src="${STOCK.rooms[type]||STOCK.rooms.living}" alt="${labels[type]||'Apartment photo'}" loading="lazy" referrerpolicy="no-referrer">`;
+}
+function objectArt(type){
+ const shapes={mug:'<path d="M42 34h70v48q0 11-11 11H54q-12 0-12-11Z" fill="#b195a5"/><path d="M112 44h19q18 4 5 26q-8 9-24 8" fill="none" stroke="#806879" stroke-width="9"/>',book:'<path d="M35 32q28-10 55 5q27-15 57-5v70q-29-12-57 2q-27-13-55-2Z" fill="#a77c8d"/><path d="M90 37v67" stroke="#e9d7dc" stroke-width="4"/>',headphones:'<path d="M45 75V55q0-34 45-34q45 0 45 34v20" fill="none" stroke="#715b70" stroke-width="12"/><rect x="37" y="68" width="23" height="34" rx="7" fill="#a88b9c"/><rect x="121" y="68" width="23" height="34" rx="7" fill="#a88b9c"/>',ticket:'<path d="M26 40h128v19q-13 8 0 16v21H26V76q12-9 0-17Z" fill="#9b7c87"/><path d="M115 40v56" stroke="#ddc9ce" stroke-width="3" stroke-dasharray="5 5"/><path d="M50 58h43M50 72h32" stroke="#e6d9db" stroke-width="5"/>'};
+ return `<div class="object-art"><svg viewBox="0 0 180 120" role="img" aria-label="${type}"><rect width="180" height="120" rx="8" fill="#eae0df"/>${shapes[type]}</svg></div>`;
+}
+
+const pages=[];
+const bank={};
+function add(title,round,mins,render){pages.push({title,round,mins,render});}
+function intro(text){return `<p class="lead">${text}</p>`}
+function block(heading,body){return `<section class="stage-block">${heading?`<h2>${heading}</h2>`:''}${body}</section>`}
+function paraList(items){return `<ol class="clues">${items.map(x=>`<li>${x}</li>`).join('')}</ol>`}
+
+function q(id,text,opts,answer){
+ bank[id]={kind:'radio',answer};const v=data.answers[id];const marked=!!data.checked[id];const right=String(v)===String(answer);
+ return `<div class="question" data-qid="${id}">${text?`<p class="q-label">${text}</p>`:''}<div class="opt-group">${opts.map((option,i)=>`<label class="opt ${marked&&String(v)===String(i)?right?'good':'bad':''}"><input type="radio" name="${id}" value="${i}" data-answer="${id}" ${String(v)===String(i)?'checked':''}>${option}</label>`).join('')}</div>${marked?`<p class="feedback ${right?'good':''}" role="status">${right?'Correct!':'Try another option.'}</p>`:''}</div>`;
+}
+function inp(id,before,after,answers,width='smfill'){
+ bank[id]={kind:'input',answer:Array.isArray(answers)?answers:[answers]};const v=data.answers[id]||'';const marked=!!data.checked[id];const right=bank[id].answer.some(a=>norm(a)===norm(v));
+ return `<div class="single-line" data-qid="${id}">${before} <span class="entry"><input class="fill ${width} ${marked?(right?'correct':'incorrect'):''}" data-answer="${id}" type="text" autocomplete="off" value="${esc(v)}" aria-label="Complete sentence"><button class="verify" type="button" data-verify="${id}" aria-label="Check this answer">↵</button></span> ${after}<span class="inline-result ${marked&&right?'good':''}" data-result="${id}" role="status">${marked?(right?'Correct!':'Try again.') :''}</span></div>`;
+}
+function pick(id,opts,answer){
+ bank[id]={kind:'input',answer:[answer]};const v=data.answers[id]??'';const marked=!!data.checked[id];const right=norm(v)===norm(answer);
+ return `<select data-qid="${id}" class="sentence-blank ${marked?(right?'correct':'incorrect'):''}" data-answer="${id}" aria-label="Choose the correct word"><option value="">Choose...</option>${opts.map(o=>`<option value="${esc(o)}" ${v===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+}
+function checkButton(){return ''}
+function verify(id,rerender=false){
+ const item=bank[id];if(!item)return;
+ const value=data.answers[id];if(value===undefined||String(value).trim()==='')return;
+ const right=item.kind==='radio'?String(value)===String(item.answer):item.answer.some(y=>norm(value)===norm(y));
+ data.checked[id]=true;save();playSound(right?'good':'bad');
+ if(rerender){render(true);return}
+ const row=[...document.querySelectorAll('[data-qid]')].find(x=>x.dataset.qid===id);
+ if(!row)return;
+ const field=row.querySelector('input[type="text"]');if(field){field.classList.toggle('correct',right);field.classList.toggle('incorrect',!right)}
+ const label=row.querySelector(`[data-result="${id}"]`);if(label){label.textContent=right?'Correct!':'Try again.';label.classList.toggle('good',right)}
+}
+
+function decisions(id,opts,reactions){const selected=data.decisions[id];return `<div class="choices">${opts.map((o,i)=>`<button type="button" class="decision ${selected===String(i)?'selected':''}" data-decision="${id}" data-value="${i}"><span class="letter">${'ABC'[i]}</span><span>${o}</span></button>`).join('')}</div>${selected!==undefined?`<p class="consequence">${reactions[Number(selected)]}</p>`:''}`}
+function note(id,label,placeholder,rows=3){return `<div class="prompt-row">${label?`<label for="note_${id}">${label}</label>`:''}<textarea class="written ${rows===1?'written-short':''}" id="note_${id}" data-note="${id}" placeholder="${esc(placeholder||'Your answer...')}" rows="${rows}">${esc(data.notes[id]||'')}</textarea></div>`}
+function person(initial,name,tag,body,type){return `<div class="person"><div class="avatar ${type}" aria-hidden="true">${portrait(type)}</div><div><h3>${name}</h3><div class="person-meta">${tag}</div><p>${body}</p></div></div>`}
+function inventoryTable(rows,heads){return `<div class="table-scroll"><table class="inventory">${heads?`<thead><tr>${heads.map(x=>`<th>${x}</th>`).join('')}</tr></thead>`:''}<tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function score(){let s={friendship:2,comfort:2,chaos:2};const effects={kitchen:[[-1,2,0],[1,1,-1],[0,-1,1]],chat:[[1,1,-1],[-1,0,1],[1,-1,1]],delivery:[[1,1,-1],[0,-1,2],[1,0,0]],disaster:[[-1,0,1],[1,1,-1],[-1,-1,1]],sunday:[[1,1,-1],[-1,0,1],[0,1,0]]};for(const [k,ar] of Object.entries(effects)){const v=data.decisions[k];if(v!==undefined){const z=ar[Number(v)];s.friendship+=z[0];s.comfort+=z[1];s.chaos+=z[2]}}for(const k of Object.keys(s))s[k]=Math.max(0,Math.min(8,s[k]));return s}
+function outcome(){const s=score();if(s.chaos>=5||s.comfort<=1)return ['The Chaos House','Nobody can agree on the rules. Even the pizza delivery turned into a problem. There is never a quiet evening.'];if(s.friendship>=5&&s.comfort>=5&&s.chaos<=2)return ['The Perfect Flatshare','Everyone has different habits, but they listen to each other. Unexpected problems turn into funny memories.'];return ['Friends With a Little Drama','Life here is not always quiet. Sometimes you disagree, but you usually find a way to get along.']}
+const quizStatus=()=>{const fields=[...document.querySelectorAll('[data-qid]')];let total=0,right=0;for(const x of fields){const id=x.dataset.qid;if(!bank[id])continue;total++;const a=bank[id];const v=data.answers[id];if(a.kind==='radio'&&String(v)===String(a.answer))right++;if(a.kind==='input'&&a.answer.some(y=>norm(v)===norm(y)))right++;}return {total,right}}
+// 01
+add('Meet Your Roommates',1,5,()=>
+ sceneArt+intro('A trial weekend. Three strangers. One apartment. Who would you live with?')+
+ person('A','Alex','Gaming and IT',`A <b>creature of habit</b>. Usually works until six, but lately he has a lot on his plate. He's <b>hooked on</b> Detroit and Cyberpunk, tends to <b>stay up late</b> and <b>lose track of time</b>. He sometimes <b>zones out</b> and gets <b>sidetracked</b> while <b>scrolling through</b> videos. He never <b>gets around to</b> cleaning his desk.`, 'alex')+
+ person('S','Sophie','Fandoms and books',`She's <b>into</b> Harry Potter, Marvel, Supernatural and AO3. She's <b>going through a phase</b> of <b>binge-watching</b> old shows. She loves a <b>low-key day</b>: <b>sleeping in</b>, having a <b>lie-in</b> and <b>staying in</b> to <b>catch up on</b> fanfic. She has a <b>soft spot for</b> Draco edits, her <b>guilty pleasure</b>.`, 'sophie')+
+ person('M','Mia','Music and concerts',`Mia loves Michael Jackson and Sergey Lazarev. She likes to <b>unwind</b>, <b>switch off</b> and <b>recharge</b> with music. She <b>makes the most of</b> her <b>downtime</b>: she's either <b>taking it easy</b> at home or <b>up for</b> a concert. She loves to <b>treat herself</b> to coffee and <b>grab a bite</b>.`, 'mia')+
+ block('First impression',note('first','Who seems the easiest to live with?','I think... because...',2))
+);
+
+// 02
+add('Habits, or Just This Week?',1,2,()=>
+ intro('Complete the sentences about the roommates.')+
+ inp('r1a','1. Alex usually','(finish) work at six, but this week he is working late.','finishes')+
+ inp('r1b','2. Sophie','(love) Harry Potter, but she is not watching anything right now.','loves')+
+ inp('r1c','3. Mia often','(listen) to music when she wants to switch off.','listens')+
+ inp('r1d','4. Sophie','(always / leave) mugs around the apartment!',['is always leaving',"'s always leaving"],'fill')+
+ inp('r1e','5. Alex','(know) a lot about games, but he sometimes forgets to clean.','knows')+
+ inp('r1f','6. These days, Mia','(prepare) a playlist for the apartment.',['is preparing',"'s preparing"],'fill')+
+ checkButton()
+);
+// 03
+const rooms=[
+ {id:'living',name:'Living room',desc:'Very little storage. Too much clutter.',detail:'There is very little storage. The coffee table is full of books and game controllers.'},
+ {id:'kitchen',name:'Kitchen',desc:'2 cupboards. 3 mugs. Almost no milk.',detail:'There are two cupboards and three clean mugs. There is a little milk and plenty of snacks.'},
+ {id:'bed',name:'Bedrooms',desc:'Four separate bedrooms.',detail:'There are four bedrooms, one for each roommate. Sophie wants the room with the bigger shelf.'},
+ {id:'bath',name:'Bathroom',desc:'Only one bathroom.',detail:'There is only one bathroom for four people. There are a few clean towels, but not enough for everyone.'}
+];
+function roomTiles(){const item=rooms.find(x=>x.id===data.room)||rooms[0];return `<div class="room-grid">${rooms.map(x=>`<button class="room-tile ${item.id===x.id?'active':''}" type="button" data-room="${x.id}" aria-pressed="${item.id===x.id}">${roomArt(x.id)}<b>${x.name}</b><small>${x.desc}</small></button>`).join('')}</div><div class="room-detail" aria-live="polite">${item.detail}</div>`}
+add('The Apartment Inspection',2,4,()=>
+ intro('Explore the rooms. Click each one to inspect it.')+roomTiles()+
+ block('Fix the apartment',[
+ ['There ______ four bedrooms, so everyone has their own room.',['is','are','has'],1],
+ ["There isn't ______ milk left in the fridge.",['many','much','a few'],1],
+ ['There are ______ clean mugs, but four people live here.',['a little','a few','much'],1],
+ ['We have ______ snacks for the weekend.',['plenty of','few','little'],0],
+ ['There is ______ storage in the living room.',['very few','very little','many'],1],
+ ["We don't have ______ clean mugs for everybody.",['enough','too much','a little'],0],
+ ["There is ______ clutter on the table.",['too many','too much','a few'],1],
+ ["Are there ______ clean towels?",['some','any','much'],1],
+ ["There are ______ empty shelves in Alex's room.",['some','much','a little'],0]
+ ].map((x,i)=>q('r2q'+i,x[0],x[1],x[2])).join(''))
+);
+// Extra round: belongings
+const objects=[
+ ['mug','Draco mug','A very iconic design.','Sophie'],
+ ['headphones','Gaming headset','Used for late-night missions.','Alex'],
+ ['ticket','Concert ticket','A favourite singer.','Mia'],
+ ['book','AO3 notebook','Stories to read later.','Sophie']
+];
+add('Whose Stuff Is This?',2,2,()=>intro('Four things were left in the living room. Who owns each one?')+
+ `<div class="object-grid">${objects.map((x,i)=>`<div class="object-tile">${objectArt(x[0])}<b>${x[1]}</b><small>${x[2]}</small>${q('obj'+i,'',['Alex','Sophie','Mia'],['Alex','Sophie','Mia'].indexOf(x[3]))}</div>`).join('')}</div>`+
+ block('One more thing',note('objects','Which item would you keep?','I would keep... because...',2))
+);
+// 04
+add('The Kitchen Agreement',2,2,()=>
+ intro('The four of you need to decide how to share the kitchen.')+
+ block('Choose a rule',decisions('kitchen',[
+ 'Give everyone a separate shelf and label their food.',
+ 'Share basic groceries, make a shopping list and divide the costs.',
+ 'Make no rules. Everyone buys and eats what they want.'
+ ],[
+ 'Sophie likes having her own space, but Mia thinks the rules are a little strict.',
+ 'Everyone agrees to try it. Alex volunteers to make a shared shopping list.',
+ 'Alex likes the freedom. Sophie immediately asks who will replace the milk.'
+ ]))+
+ block('Explain your choice',note('kitchen','Use there is/are, enough, a few or too much.','There are... / There isn’t enough...',2))
+);
+// 05
+const characterStats=[
+ ['Alex','alex','2 chores','6h sleep','Noise 8/10','2 guests','1 mug'],
+ ['Sophie','sophie','4 chores','7h sleep','Noise 4/10','2 guests','6 mugs'],
+ ['Mia','mia','6 chores','8h sleep','Noise 6/10','5 guests','2 mugs']
+];
+add('The Compatibility Check',3,5,()=>
+ intro('The neighbours left a few numbers. Compare Alex, Sophie and Mia.')+
+ `<div class="stats-list">${characterStats.map(x=>`<div class="stats-person"><div class="mini">${portrait(x[1])}</div><div class="stats-info"><strong>${x[0]}</strong><div class="statline">${x.slice(2).map(t=>`<span>${t}</span>`).join('')}</div></div></div>`).join('')}</div>`+
+ block('Complete the comparisons',
+ inp('r3a','1. Mia is','(tidy) than Alex.','tidier')+
+ inp('r3b','2. Alex is by far the','(noisy) roommate.','noisiest')+
+ inp('r3c','3. Sophie is much','(quiet) than Alex.','quieter')+
+ inp('r3d','4. Sophie does not sleep as','as Mia.','much')+
+ inp('r3e','5. Alex invited as','guests as Sophie.','many')+
+ inp('r3f','6. Sophie left','(many) mugs than either of the others.','more')+
+ inp('r3g','7. Alex is not as','as Sophie.','quiet')+
+ inp('r3h','8. Mia does a lot','(many) chores than Alex.','more'))+
+ block('Who wins?',note('ranking','Who is by far the best roommate?','I think... because...',2))
+);
+// 06
+const scrambles=[
+ {tokens:['stay up late','you','do','Why','usually','?'],solution:[3,2,1,4,0,5]},
+ {tokens:['six mugs','Who','the living room','left','in','?'],solution:[1,3,0,4,2,5]},
+ {tokens:['the fan edit','you','Who','to','send','did','?'],solution:[2,5,1,4,0,3,6]},
+ {tokens:['this weekend','working','Are','you','?'],solution:[2,3,1,0,4]},
+ {tokens:['gets home','Mia','Do you know','what time','?'],solution:[2,3,1,0,4]},
+ {tokens:['enough food','Can you tell me','if','there is','?'],solution:[1,2,3,0,4]},
+ {tokens:['last year','live','Did','you','with roommates','?'],solution:[2,3,1,4,0,5]}
+];
+function scrambleItem(s,i){const chosen=data.scramble[i]||[];const correct=chosen.join(',')===s.solution.join(',');const checked=!!data.checked['sc'+i];return `<div class="question"><p class="q-label">${i+1}.</p><div class="token-place">${chosen.length?chosen.map((id,j)=>`<button type="button" class="token" data-token-remove="${i}" data-position="${j}">${esc(s.tokens[id])}</button>`).join(''):'<span class="token-empty">Tap the words to build a question.</span>'}</div><div class="token-set">${s.tokens.map((w,j)=>chosen.includes(j)?'':`<button type="button" class="token" data-token-add="${i}" data-position="${j}">${esc(w)}</button>`).join('')}</div>${checked?`<p class="feedback ${correct?'good':''}">${correct?'Correct!':'Not quite. Tap a word to change its place.'}</p>`:''}</div>`}
+add('Put the Questions Together',4,4,()=>intro('Build the questions with the word tiles.')+scrambles.map(scrambleItem).join(''));
+// 07
+const roommateAnswers={
+ Alex:{habits:'I usually work until six. I play Cyberpunk late at night and often lose track of time.',past:'Last year I lived with my brother. He hated my gaming hours.',guests:'I rarely invite friends over. We usually play online.',noise:'I like things quiet when I work. I can use headphones at night.',food:'I like snacks, but I forget to buy groceries.',chores:'I usually do the shopping. I do not like washing the dishes.',hobbies:'I am really into story-driven games and tech videos.',sleep:'I usually sleep around one or two in the morning.',privacy:'I prefer having my own space after work.'},
+ Sophie:{habits:'I tend to read before bed. Sometimes I stay up late and keep reading.',past:'I lived with two roommates two years ago. We got along quite well.',guests:'My friends sometimes visit for a low-key film night.',noise:'I prefer quiet evenings, but I sometimes watch movies quite loudly.',food:'I like tea and snacks. I often forget to buy milk.',chores:'I usually clean the kitchen, but I sometimes forget about the mugs.',hobbies:'I love Harry Potter, Marvel, Supernatural and fanfiction.',sleep:'I usually sleep in at weekends.',privacy:'I need somewhere quiet to read.'},
+ Mia:{habits:'I listen to music every day. Right now I am making our shared playlist.',past:'I lived with friends for three years. We sometimes argued about noise.',guests:'My friends come over for coffee now and then.',noise:'I sometimes play music early in the morning, but headphones are fine.',food:'I enjoy treating myself to good coffee and a tasty breakfast.',chores:'I often tidy the living room. I prefer to split the chores fairly.',hobbies:'I love live music, concerts and making playlists.',sleep:'I usually get up at eight, even at weekends.',privacy:'I respect private rooms. I always knock first.'}
+};
+function interviewHtml(){return `<div class="pair" style="margin-bottom:13px"><label for="interview-person" class="small"><b>Talk to</b></label><select class="fill" id="interview-person" data-interview-person>${Object.keys(roommateAnswers).map(x=>`<option value="${x}" ${data.interviewPerson===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="chat" id="interviewChat">${(data.interview||[]).map(x=>`<div class="msg yours"><strong>YOU TO ${esc(x.person).toUpperCase()}</strong><p>${esc(x.question)}</p></div><div class="msg"><strong>${esc(x.person).toUpperCase()}</strong><p>${esc(x.reply)}</p></div>`).join('')}</div><form id="interviewForm" class="chat-composer" style="margin-top:14px"><input class="fill" style="flex:1;width:100%" type="text" name="question" placeholder="Why do you stay up late?" aria-label="Ask a roommate a question" required><button type="submit" class="btn">Ask</button></form>`}
+add('The Roommate Interview',4,5,()=>
+ intro('Ask your future roommates real questions. They will answer you.')+
+ interviewHtml()+
+ block('Make it more polite',
+ inp('r4pol1','1. Do you know','? (Why does Alex stay up so late?)','why Alex stays up so late','fill')+
+ inp('r4pol2','2. Can you tell me','? (Does Mia like living with other people?)',['if Mia likes living with other people','whether Mia likes living with other people'],'fill')+
+ inp('r4pol3','3. Could you tell me','? (Where does Sophie keep her books?)','where Sophie keeps her books','fill'))
+);
+// 08
+const messages=[
+ ['SOPHIE','I just <b>came across</b> an <b>iconic</b> Draco <b>fan edit</b>! It <b>showed up on my feed</b>, so I <b>saved it for later</b>. The <b>comment section</b> is hilarious.'],
+ ['ALEX','It <b>went viral</b>? It keeps <b>popping up</b>! I usually <b>scroll past</b>, but the memes dragged me down <b>a rabbit hole</b>. Some make no sense <b>out of context</b>.'],
+ ['MIA','<b>Hot take:</b> the editing is <b>top-tier</b>, but the song is <b>mid</b>. The original track is <b>underrated</b>. The live performance is <b>on another level</b>.'],
+ ['SOPHIE','I <b>have a soft spot for</b> that song! Some edits are <b>hit-or-miss</b>. The ending <b>fell flat</b>, but the video was <b>worth it</b>.'],
+ ['ALEX','Why do people <b>engage with content</b> like this? And who decides <b>in what order</b> the videos appear?'],
+ ['MIA','I think it is <b>relatable</b>. My new playlist did not <b>live up to the hype</b>. One song <b>stood out</b>, but the rest were <b>overrated</b>. A real <b>letdown</b>.']
+];
+function messagesHtml(){return `<div class="chat">${messages.map(x=>`<div class="msg"><strong>${x[0]}</strong><p>${x[1]}</p></div>`).join('')}${data.sentReply?`<div class="msg yours"><strong>YOU</strong><p>${esc(data.sentReply)}</p></div>`:''}</div>`}
+add('Flat 404: The Group Chat',5,4,()=>
+ intro(data.decisions.kitchen==='2'?'Friday evening. Nobody knows whose food is whose. Now the group chat is exploding with memes.':'Friday evening. Everyone is sending memes to the group chat.')+
+ messagesHtml()+
+ block('Who said it?',[
+ ['1. This person thinks the music in the edit is not very good.','Mia'],
+ ['2. This person normally ignores Harry Potter content.','Alex'],
+ ['3. This person saved the edit for later.','Sophie'],
+ ['4. This person thinks memes are hard to understand without context.','Alex'],
+ ['5. This person was disappointed with a playlist.','Mia']
+ ].map((x,i)=>q('r5q'+i,x[0],['Alex','Sophie','Mia'],['Alex','Sophie','Mia'].indexOf(x[1]))).join('')+checkButton())
+);
+// 09
+add('Reply to the Chat',5,2,()=>
+ intro('You have 87 unread messages. Alex wants everyone to stop sending videos so late.')+
+ block('Join the conversation',note('chat','Write a reply with an opinion and one follow-up question.','I think the edit is... Do you know who...?',2)+`<div class="checkline"><button type="button" class="btn secondary" data-send-chat>Send to chat</button></div>${data.sentReply?`<div class="msg yours" style="margin-top:13px"><strong>YOU</strong><p>${esc(data.sentReply)}</p></div>`:''}`)+
+ block('What should happen now?',decisions('chat',[
+ 'Make a separate chat for memes and use this one for important apartment messages.',
+ 'Tell Alex he is being dramatic and should just mute the chat.',
+ 'Send even more videos. The memes are too funny to stop.'
+ ],[
+ 'Everyone likes the idea. The important messages are now easier to find.',
+ 'Alex stops replying. The others think this was a little unfair.',
+ 'Sophie joins in immediately. The chat is now even louder.'
+ ]))
+);
+// Bonus round: a knock at the door
+add('The Wrong Delivery',5,3,()=>
+ intro('The doorbell rings. A huge pizza arrives, but nobody ordered it.')+
+ `<div class="coin-scene"><b>DELIVERY DRIVER</b><p>"One extra-large pizza for Flat 404. Is this your order?"</p></div>`+
+ block('Choose the best reply',
+ q('delivery1','1. Which is the most polite question?',['Who ordered this pizza?','Who did ordered this pizza?','Who was order this pizza?'],0)+
+ q('delivery2','2. We need ______ information before accepting it.',['a few','a little','many'],1)+
+ q('delivery3','3. The delivery driver ______ when the neighbour opened his door.',['was waiting','waits','wait'],0))+
+ block('What do you do?',decisions('delivery',[
+ 'Check the address and return it if the order is wrong.',
+ 'Accept it immediately. Free pizza!',
+ 'Ask the neighbours if one of them ordered it.'
+ ],[
+ 'The driver thanks you. The real customer gets their dinner.',
+ 'The others are excited, but the driver comes back five minutes later.',
+ 'The neighbour laughs. It was his order, and he offers you a slice.'
+ ]))
+);
+// 10
+add('The Night the Music Would Not Stop',6,5,()=>
+ intro('Saturday night was supposed to be quiet. Complete the story using Past Simple or Past Continuous.')+
+ `<div class="article"><p>At nine o'clock, everyone was relaxing.</p>
+ <p>Alex (1) ${pick('night1',['played','was playing','plays'],'was playing')} Detroit: Become Human on the sofa. Sophie (2) ${pick('night2',['was reading','read','reads'],'was reading')} a Harry Potter fanfic, and Mia (3) ${pick('night3',['tried','was trying','tries'],'was trying')} to connect her phone to the speaker.</p>
+ <p>Kristina was <b>in the middle of</b> recording a voice message when, <b>out of nowhere</b>, the speaker (4) ${pick('night4',['started','was starting','starts'],'started')} playing music at full volume.</p>
+ <p>Sophie was so surprised that she <b>accidentally</b> (5) ${pick('night5',['was knocking','knocked','knocks'],'knocked')} over her tea.</p>
+ <p>While Alex (6) ${pick('night6',['looked','looks','was looking'],'was looking')} for a towel, Mia (7) ${pick('night7',['was trying','tries','tried'],'was trying')} to turn off the music.</p>
+ <p>Then Mia <b>realised</b> that her phone was still connected. Everything <b>was going wrong</b>. Someone knocked on the door. It was their neighbour.</p>
+ <p><b>Luckily</b>, he was not angry. He just wanted to know what song they were playing.</p>
+ <p>When Mia finally (8) ${pick('night8',['turned','was turning','turns'],'turned')} off the speaker, everyone started laughing.</p>
+ <p>The evening <b>turned out</b> much better than they expected. They <b>ended up watching</b> funny music videos together until midnight.</p></div>`+
+ checkButton()
+);
+// 11
+const events=[
+ 'The neighbour knocked on the door.',
+ 'Everyone was relaxing in the living room.',
+ 'Mia finally turned off the speaker.',
+ 'Sophie accidentally knocked over her tea.',
+ 'The speaker suddenly started playing music.'
+];
+function timeline(){return `<p class="timeline-hint">Drag the events into the correct order. On a keyboard, use ↑ or ↓ while a card is focused.</p><div class="order-list" id="orderList">${data.eventOrder.map((id,i)=>`<div class="order-item" tabindex="0" role="listitem" data-event-id="${id}" aria-label="${esc(events[id])}"><span class="order-dots" aria-hidden="true">⠿</span><span class="order-index">${i+1}</span><div class="ordertext">${events[id]}</div></div>`).join('')}</div>${data.checked.order?`<p class="feedback ${data.eventOrder.join(',')==='1,4,3,0,2'?'good':''}" role="status">${data.eventOrder.join(',')==='1,4,3,0,2'?'Correct order!':'Not quite. Drag the cards again.'}</p>`:''}`}
+add('What Happened Next?',6,4,()=>
+ intro('Put the events in the order they happened. Then decide how to respond.')+
+ block('The Timeline',timeline())+
+ block('Who is responsible?',`<p>Alex thinks Mia should apologise. Mia says it was an accident. Sophie is worried about her books because some tea spilled near them.</p>`+decisions('disaster',[
+ 'Tell Mia that she is responsible and must clean everything herself.',
+ 'Help clean up, check that nothing was damaged and suggest testing the speaker next time.',
+ 'Ignore it. Nobody was hurt, so there is no reason to discuss it.'
+ ],[
+ 'Mia feels embarrassed and thinks you are being unfair.',
+ 'Sophie feels better, and Mia thanks you for helping. Alex finds a towel.',
+ 'The mess is still there the next morning. Sophie is unhappy.'
+ ]))+
+ block('Explain your choice',note('responsibility','Use Past Simple and Past Continuous.','While Mia was..., Sophie...',2))
+);
+// 12
+// Chore wheel, no Present Perfect
+const chores=[
+ ['Wash the mugs','Sophie','The mugs were on the table all night.'],
+ ['Buy groceries','Alex','There is not enough milk for breakfast.'],
+ ['Make a shared playlist','Mia','Everyone wants a different song.'],
+ ['Put away controllers','Alex','Two controllers are lying under the sofa.']
+];
+function choreCard(x,i){const sel=(data.chore||{})[i];return `<div class="chore-tile"><b>${x[0]}</b><small>${x[2]}</small><div class="dec-mini">${['Alex','Sophie','Mia'].map(n=>`<button type="button" data-chore="${i}" data-person="${n}" class="${sel===n?'selected':''}">${n}</button>`).join('')}</div>${sel?`<p class="reaction">${sel===x[1]?`${x[1]} nods. "Fair enough."`:`${sel} says: "Maybe we should split the chores more fairly."`}</p>`:''}</div>`}
+add('The Chore Wheel',7,4,()=>
+ intro('Sunday morning. The apartment is a mess. Who should do each job?')+
+ `<div class="chore-grid">${chores.map(choreCard).join('')}</div>`+
+ block('House rules',
+ inp('ch1','1. There are too','(many) dirty mugs.','many')+
+ inp('ch2','2. Alex sleeps','(little) than Mia.','less')+
+ inp('ch3','3. Sophie','(not clean) the table yesterday.',['did not clean',"didn't clean"])+
+ inp('ch4','4. While Mia','(make) the playlist, the others were tidying.','was making')+
+ inp('ch5','5. There is not','(much) space left on the kitchen table.','much')+
+ inp('ch6','6. Mia usually does','(many) chores than Alex.','more')+
+ inp('ch7','7. The neighbours','(knock) on the wall while Alex was gaming.','knocked')+
+ inp('ch8','8. Sophie was looking for a cloth while Mia','(wash) the mugs.','was washing'))
+);
+// Sunday decision, a more story-driven replacement for the confession game
+add('Sunday Morning Surprise',7,4,()=>
+ intro('At 11 a.m., Sophie wants a Harry Potter marathon. Alex wants to play Detroit, and Mia wants to go out.')+
+ `<div class="coin-scene"><p><b>SOPHIE:</b> "Let's stay in and binge-watch!"</p><p><b>ALEX:</b> "But I was planning to finish my game."</p><p><b>MIA:</b> "I'm up for a concert café instead."</p></div>`+
+ block('Your plan',decisions('sunday',[
+ 'Split the day: a film first, then everyone can do their own thing.',
+ 'Pick the option you like most and ask everyone else to join.',
+ 'Cancel everything and have a low-key day alone.'
+ ],[
+ 'Sophie agrees. Alex starts making popcorn, and Mia puts on a quiet playlist.',
+ 'Your idea sounds fun, but the other two are disappointed.',
+ 'The flat is peaceful, but everyone spends the afternoon in separate rooms.'
+ ]))+
+ block('Reply to the roommates',
+ q('sun1','1. How do you ask Mia about her plan?',['Where does Mia want to go?','Where Mia wants to go?','Where is Mia want to go?'],0)+
+ q('sun2','2. Sophie is ______ tired than Alex after the late night.',['more','most','many'],0)+
+ q('sun3','3. Alex was playing when the doorbell ______.',['rang','was ringing','ring'],0)+
+ note('sunday','Tell everyone your plan in two sentences.','I think we should... because...',2))
+);
+// 14
+add('The Final Decision',8,6,()=>
+ intro(data.decisions.sunday==='0'?'Your Sunday plan worked well. Now it is time to decide whether to move in.':'The trial weekend is over. Would you stay in Flat 404?')+
+ block('Your favourite roommate',`<div class="choices">${['Alex','Sophie','Mia'].map(x=>`<button type="button" data-favorite="${x}" class="decision ${data.favorites===x?'selected':''}">${x}</button>`).join('')}</div>`)+
+ block('Would you sign the lease?',`<div class="choices">${[['stay','Yes, I would move in.'],['rules','Only if we agree on new rules.'],['leave','No, I would look for another apartment.']].map(x=>`<button type="button" data-lease="${x[0]}" class="decision ${data.lease===x[0]?'selected':''}">${x[1]}</button>`).join('')}</div>`)+
+ block('Your roommate report',`<p>Give a short report about your decision. Use the five grammar areas we studied:</p>`+paraList([
+ '<b>Habits:</b> Alex usually..., but lately he...',
+ '<b>Quantities:</b> There are... / There is not enough...',
+ '<b>Comparisons:</b> I think ... is much ... than...',
+ '<b>Questions:</b> Before moving in, I would like to know...',
+ '<b>Past events:</b> While everyone was..., something...',
+ '<b>Vocabulary:</b> I get along with... / I have a soft spot for... / It turned out...'
+ ])+note('final','Your report','My favourite roommate is... I would / wouldn’t sign the lease because...',4))
+);
+// 15
+add('Your Roommate Ending',9,2,()=>{const s=score(),res=outcome();const complete=['kitchen','chat','delivery','disaster','sunday'].filter(x=>data.decisions[x]!==undefined).length;const endingImg=res[0]==='The Perfect Flatshare'?STOCK.endings.good:res[0]==='The Chaos House'?STOCK.endings.chaos:STOCK.endings.drama;return intro(complete<5?'Your result reflects the choices you have made so far.':'Your trial weekend is over.')+
+ `<div class="scene"><img src="${endingImg}" alt="Apartment ending photo" loading="lazy" referrerpolicy="no-referrer"></div>`+`<h2 class="ending">${res[0]}</h2><p class="lead">${res[1]}</p>`+
+ `<div class="score-grid"><div class="score-item"><b>${s.friendship}</b><span>Friendship</span></div><div class="score-item"><b>${s.comfort}</b><span>Comfort</span></div><div class="score-item"><b>${s.chaos}</b><span>Chaos</span></div><div class="score-item"><b>${esc(data.favorites)}</b><span>Favourite roommate</span></div></div>`+
+ block('One last question',`<p>Which choice would you change, and why? What would you do differently next time?</p>`+note('reflection','','I would change... because...',2));
+});
+// Page engine
+function bankClear(){for(const k of Object.keys(bank))delete bank[k]}
+function render(preserveScroll=false){
+ const previous=window.scrollY;
+ data.page=Math.max(0,Math.min(pages.length-1,Number(data.page)||0));const i=data.page,p=pages[i];data.visited[i]=true;save();bankClear();
+ document.getElementById('lesson').innerHTML=`<div class="section-head"><span class="round-no">Round ${String(p.round).padStart(2,'0')}</span></div><h1>${p.title}</h1>${p.render()}`;
+ document.getElementById('footerCount').textContent=`${i+1} / ${pages.length}`;
+ document.getElementById('prev').disabled=i===0;document.getElementById('next').textContent=i===pages.length-1?'Finished':'Next →';document.getElementById('next').disabled=i===pages.length-1;
+ document.getElementById('sideNav').innerHTML=pages.map((x,j)=>`<button type="button" class="navitem ${j===i?'active':''} ${data.visited[j]?'seen':''}" data-page="${j}"><span class="navnum">${String(j+1).padStart(2,'0')}</span><span>${esc(x.title)}</span></button>`).join('');
+ document.querySelector('#sideNav .navitem.active')?.scrollIntoView({block:'nearest'});
+ window.scrollTo({top:preserveScroll?previous:0,behavior:'instant'});
+}
+function closeMenu(){document.getElementById('sidebar').classList.remove('open');document.getElementById('scrim').classList.remove('visible');document.getElementById('menuToggle').setAttribute('aria-expanded','false')}
+function go(n){data.page=n;closeMenu();playSound('flip');render()}
+function checkScramble(i){const item=scrambles[i],a=data.scramble[i]||[];if(a.length===item.tokens.length){data.checked['sc'+i]=true;playSound(a.join(',')===item.solution.join(',')?'good':'bad')}else delete data.checked['sc'+i]}
+function moveOrder(a,b){if(a===b||a<0||b<0||a>=data.eventOrder.length||b>=data.eventOrder.length)return;const next=[...data.eventOrder],v=next.splice(a,1)[0];next.splice(b,0,v);data.eventOrder=next;data.checked.order=true;playSound(next.join(',')==='1,4,3,0,2'?'good':'flip');save();render(true)}
+// Dragging works with mouse, touch and pen; keyboard uses arrow keys.
+let drag=null;
+document.addEventListener('pointerdown',e=>{
+ const row=e.target.closest('.order-item');if(!row||e.button!==0)return;
+ const list=row.closest('#orderList');if(!list)return;
+ drag={row,id:Number(row.dataset.eventId),y:e.clientY,dy:0,target:null};
+ row.setPointerCapture?.(e.pointerId);row.classList.add('dragging');e.preventDefault();
+});
+document.addEventListener('pointermove',e=>{
+ if(!drag)return;drag.dy=e.clientY-drag.y;drag.row.style.transform=`translateY(${drag.dy}px)`;
+ const rows=[...document.querySelectorAll('#orderList .order-item')];let best=null,min=Infinity;
+ rows.forEach(r=>{r.classList.remove('drop-target');if(r===drag.row)return;const box=r.getBoundingClientRect(),mid=box.top+box.height/2,d=Math.abs(e.clientY-mid);if(d<min){min=d;best=r}});
+ if(best){best.classList.add('drop-target');drag.target=best.dataset.eventId}
+});
+document.addEventListener('pointerup',e=>{
+ if(!drag)return;const from=data.eventOrder.indexOf(drag.id),to=drag.target===null?from:data.eventOrder.indexOf(Number(drag.target));
+ drag.row.style.transform='';drag.row.classList.remove('dragging');document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));drag=null;
+ if(from!==to)moveOrder(from,to);
+});
+document.addEventListener('pointercancel',()=>{if(!drag)return;drag.row.style.transform='';drag.row.classList.remove('dragging');drag=null});
+document.addEventListener('keydown',e=>{
+ const row=e.target.closest('.order-item');if(row&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();const ix=data.eventOrder.indexOf(Number(row.dataset.eventId));const next=ix+(e.key==='ArrowUp'?-1:1);moveOrder(ix,next);const newRow=document.querySelector(`#orderList [data-event-id="${row.dataset.eventId}"]`);newRow?.focus();return}
+ if(e.key==='Enter'&&e.target.matches('input.fill[data-answer]')){e.preventDefault();verify(e.target.dataset.answer)}
+ if(e.key==='Escape')closeMenu();
+});
+document.addEventListener('change',ev=>{
+ const el=ev.target;
+ if(el.dataset.answer){const id=el.dataset.answer;data.answers[id]=el.value;delete data.checked[id];save();if(el.tagName==='SELECT'||el.type==='radio')verify(id,true);return}
+ if(el.dataset.interviewPerson){data.interviewPerson=el.value;save();return}
+});
+document.addEventListener('input',ev=>{
+ const el=ev.target;
+ if(el.dataset.answer){const id=el.dataset.answer;data.answers[id]=el.value;delete data.checked[id];save();el.classList.remove('correct','incorrect');const label=el.closest('[data-qid]')?.querySelector('[data-result]');if(label){label.textContent='';label.classList.remove('good')}return}
+ if(el.dataset.note){data.notes[el.dataset.note]=el.value;save();return}
+});
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('button');if(!t)return;
+ if(t.dataset.page!==undefined){go(Number(t.dataset.page));return}
+ if(t.dataset.verify){verify(t.dataset.verify);return}
+ if(t.dataset.room){data.room=t.dataset.room;save();playSound('tap');render(true);return}
+ if(t.dataset.decision){data.decisions[t.dataset.decision]=t.dataset.value;playSound('flip');save();render(true);return}
+ if(t.dataset.favorite){data.favorites=t.dataset.favorite;playSound('tap');save();render(true);return}
+ if(t.dataset.lease){data.lease=t.dataset.lease;playSound('tap');save();render(true);return}
+ if(t.dataset.tokenAdd!==undefined){const i=Number(t.dataset.tokenAdd),pos=Number(t.dataset.position),a=data.scramble[i]||[];if(!a.includes(pos))data.scramble[i]=[...a,pos];checkScramble(i);save();render(true);return}
+ if(t.dataset.tokenRemove!==undefined){const i=Number(t.dataset.tokenRemove),pos=Number(t.dataset.position),a=data.scramble[i]||[];data.scramble[i]=a.filter((_,idx)=>idx!==pos);checkScramble(i);save();render(true);return}
+ if(t.dataset.chore!==undefined){const i=Number(t.dataset.chore);data.chore[i]=t.dataset.person;playSound('flip');save();render(true);return}
+ if(t.hasAttribute('data-send-chat')){const v=(data.notes.chat||'').trim();if(v){data.sentReply=v;playSound('tap');save();render(true)}return}
+});
+function classifyQuestion(s){const x=s.toLowerCase();if(/last year|ago|when did|did you live|used to|before/.test(x))return 'past';if(/chores|clean|tidy|dishes|mugs|housework|mess/.test(x))return 'chores';if(/food|eat|cook|grocer|milk|breakfast|snack/.test(x))return 'food';if(/sleep|bed|wake|late|morning|night/.test(x))return 'sleep';if(/guest|friend|visit|invite|come over/.test(x))return 'guests';if(/nois|loud|quiet|headphone|volume/.test(x))return 'noise';if(/hobb|free time|fanfic|game|music|like|love|enjoy|what.*do/.test(x))return 'hobbies';if(/privacy|private|personal|alone|space/.test(x))return 'privacy';return 'habits'}
+document.addEventListener('submit',ev=>{
+ if(ev.target.id!=='interviewForm')return;ev.preventDefault();const input=ev.target.elements.question,question=input.value.trim();if(!question)return;
+ const person=data.interviewPerson,topic=classifyQuestion(question),reply=roommateAnswers[person][topic];data.interview.push({person,question,reply});playSound('flip');save();render(true);
+ const chat=document.getElementById('interviewChat');chat?.scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+document.getElementById('prev').addEventListener('click',()=>go(data.page-1));
+document.getElementById('next').addEventListener('click',()=>go(data.page+1));
+document.getElementById('menuToggle').addEventListener('click',()=>{const el=document.getElementById('sidebar'),open=el.classList.toggle('open');document.getElementById('scrim').classList.toggle('visible',open);document.getElementById('menuToggle').setAttribute('aria-expanded',String(open))});
+document.getElementById('scrim').addEventListener('click',closeMenu);
+document.getElementById('soundToggle').addEventListener('click',()=>{data.sound=!data.sound;save();document.getElementById('soundToggle').textContent=data.sound?'Sound on':'Sound off';if(data.sound)playSound('good')});
+document.getElementById('soundToggle').textContent=data.sound?'Sound on':'Sound off';
+render();
+
+</script>
+</body>
+</html>
