@@ -255,6 +255,7 @@ main{max-width:940px;padding:26px 35px 53px}
 .timeline-check{margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .timeline-check .feedback{margin:0}
 @media (max-width:700px){.phone{width:100%;border-width:4px;border-radius:27px}.phone-thread{height:330px}.phone-contacts{padding:8px 7px}.phone-contact{font-size:11px;gap:5px}.phone-contact img{width:24px;height:24px}.prompt-chip{font-size:12px}.phone-message{max-width:90%}}
+.friends-meaning .sentence-blank{width:min(100%,410px);max-width:100%;margin-left:0}
 </style>
 
 </head>
@@ -271,6 +272,12 @@ const KEY='ng-kristina-bonus-roommate-roulette-v2';
 const BASE={page:0,answers:{},checked:{},decisions:{},notes:{},visited:{},scramble:{},eventOrder:[0,1,2,3,4],interview:[],interviewPerson:'Alex',chatReply:'',sentReply:'',favorites:'Sophie',lease:'rules',room:'living',chore:{},sound:true};
 let data=structuredClone(BASE);
 try {const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object') data={...data,...saved,answers:{...data.answers,...saved.answers},checked:{...data.checked,...saved.checked},decisions:{...data.decisions,...saved.decisions},notes:{...data.notes,...saved.notes},visited:{...data.visited,...saved.visited},scramble:{...data.scramble,...saved.scramble}};}catch(e){}
+// Preserve saved progress when the two video pages are added.
+if(!data.friendsPagesV1){
+ if(Number(data.page)>=8)data.page=Number(data.page)+2;
+ data.visited=Object.fromEntries(Object.entries(data.visited||{}).map(([k,v])=>[Number(k)>=8?Number(k)+2:k,v]));
+ data.friendsPagesV1=true;
+}
 if(!data.chore)data.chore={};
 if(!data.interviewDrafts || typeof data.interviewDrafts!=='object')data.interviewDrafts={};
 if(!Array.isArray(data.groupMessages))data.groupMessages=[];
@@ -570,6 +577,54 @@ add('The Roommate Interview',4,5,()=>
  inp('r4pol2','2. Can you tell me','? (Does Mia like living with other people?)',['if Mia likes living with other people','whether Mia likes living with other people'],'fill')+
  inp('r4pol3','3. Could you tell me','? (Where does Sophie keep her books?)','where Sophie keeps her books','fill'))
 );
+// Video follow-up: inserted after the interactive roommate interview (page 8)
+const friendsVideo='https://www.listeninenglish.com/fr012-friends-three-years-earlier-2.php';
+function friendsWatch(){return `<div class="note"><div class="pair"><div style="flex:1;min-width:180px"><h3>Friends · The Roommate Interview</h3><p class="small muted" style="margin:0">Chandler meets two potential roommates.</p></div><a class="btn" href="${friendsVideo}" target="_blank" rel="noopener noreferrer">Watch video ↗</a></div></div>`}
+const friendsVocab=[
+ ['from time to time','Sometimes, but not regularly'],
+ ['be welcome to','Have permission to do something'],
+ ['chances','The possibility of something happening'],
+ ['come by','Visit someone for a short time'],
+ ['fairly','Quite; rather'],
+ ['neat','Tidy and organised'],
+ ['be cool with','Be comfortable with something'],
+ ['by the way','Used to introduce additional information']
+];
+const friendsMeanings=[4,6,1,7,5,0,3,2].map(i=>friendsVocab[i][1]);
+add('Friends: Words to Keep',4,5,()=>
+ intro('Watch the clip. Then match the expressions you heard with their meanings.')+friendsWatch()+
+ block('What does it mean?',friendsVocab.map(([word,meaning],i)=>`<div class="single-line"><b>${i+1}. ${word}</b><div class="friends-meaning">${pick('friendsWord'+i,friendsMeanings,meaning)}</div></div>`).join(''))+
+ block('Complete the sentences',`<p class="small muted">Use the expressions above.</p>`+
+ inp('friendsFill0','1. My roommate is very',' . She never leaves dirty clothes on the floor.','neat')+
+ inp('friendsFill1','2. You are','use my laptop if you need it.','welcome to','fill')+
+ inp('friendsFill2','3. My friends','after work to watch movies.','come by')+
+ inp('friendsFill3','4. I usually cook at home, but I order pizza','.','from time to time','fill')+
+ inp('friendsFill4','5. The apartment is','small, but it is comfortable.','fairly')+
+ inp('friendsFill5','6. What are my','of finding a good roommate?','chances')+
+ inp('friendsFill6','7. Are you','sharing a bathroom with three other people?','cool with')+
+ inp('friendsFill7','8. ',', we need to pay the rent tomorrow.','by the way'))
+);
+const friendsQuestions=[
+ ['What does Eric do for a living?',['He is an actor.','He is a fashion photographer.','He is a model.'],1],
+ ['Who might visit the apartment if Eric moves in?',['Fashion models','His neighbours','His classmates'],0],
+ ['Where does Eric spend most summer weekends?',['At his parents’ home','In the city','At his sister’s beach house'],2],
+ ['What does Eric offer Chandler?',['A new television','Permission to use the beach house','A job as a photographer'],1],
+ ['How does Chandler feel about Eric as a possible roommate?',['He is very interested.','He has already rejected him.','He wants Eric to leave immediately.'],0],
+ ['Which rooms does Chandler show Joey?',['The bedroom and bathroom only','The living room and balcony','The bedroom, bathroom, living room and kitchen'],2],
+ ['What does Joey do for a living?',['He is an actor.','He is a musician.','He is a photographer.'],0],
+ ['How does Joey describe his cleaning habits?',['He is very messy.','He is fairly tidy.','He never cleans.'],1],
+ ['What does Joey have of his own?',['A sofa','A washing machine','A television'],2],
+ ['What mistake does Chandler make at the end of the interview?',['He forgets to show the kitchen.','He calls Joey Jerry.','He calls Joey Eric.'],1]
+];
+add('Friends: Who Gets the Room?',4,5,()=>
+ intro('Think about the two interviews. Choose the correct answers.')+
+ `<p class="small"><a href="${friendsVideo}" target="_blank" rel="noopener noreferrer">Watch again ↗</a></p>`+
+ block('Candidate 1: Eric',friendsQuestions.slice(0,5).map((x,i)=>q('friendsQ'+i,`${i+1}. ${x[0]}`,x[1],x[2])).join(''))+
+ block('Candidate 2: Joey',friendsQuestions.slice(5).map((x,i)=>q('friendsQ'+(i+5),`${i+6}. ${x[0]}`,x[1],x[2])).join(''))+
+ block('Your decision',note('friendsChoice','Who would you choose? Compare Eric and Joey and explain why.','I would choose ... because ... is more ... than ...',2)+
+ note('friendsExtra','What three other questions would you ask them?','1. ...\n2. ...\n3. ...',3))
+);
+
 // 08
 const messages=[
  ['SOPHIE','I just <b>came across</b> an <b>iconic</b> Draco <b>fan edit</b>! It <b>showed up on my feed</b>, so I <b>saved it for later</b>. The <b>comment section</b> is hilarious.'],
