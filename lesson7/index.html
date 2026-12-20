@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1ece9">
+<title>Are We Getting Too Dependent on AI? | Kristina · Lesson 07</title>
+<style>
+:root{
+ --bg:#f3efed;--paper:#f8f5f3;--soft:#efe9e9;--soft2:#ebe4e6;
+ --ink:#302a30;--muted:#6d666b;--faint:#867e83;--line:#dcd3d5;
+ --plum:#70596c;--plum-dark:#473744;--active:#e8dfe5;
+ --good:#426c53;--bad:#9d4e5e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Segoe UI",Tahoma,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #977a91;outline-offset:3px}
+a{color:var(--plum)}
+h1,h2,h3,p{margin-top:0}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.header-inner{margin:auto;max-width:1060px;display:flex;justify-content:space-between;align-items:center;padding:13px 28px;gap:14px}
+.brand{font-size:15px;letter-spacing:.025em;font-weight:800;white-space:nowrap;line-height:1.3}
+.header-right{display:flex;align-items:center;gap:13px;min-width:0}
+.pagecount{font-size:14px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.jump{font-size:14px;padding:8px 26px 8px 10px;max-width:245px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+main{max-width:1000px;padding:36px 36px 58px;margin:0 auto}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.round-no{color:var(--plum);font-size:13px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
+.duration{font-size:13px;color:var(--faint)}
+h1{font-size:clamp(31px,4.2vw,47px);letter-spacing:-.04em;line-height:1.13;font-weight:750;margin:0 0 25px}
+h2{font-size:23px;letter-spacing:-.025em;font-weight:700;line-height:1.3;margin:0 0 12px}
+h3{font-size:19px;line-height:1.3;margin:0 0 7px;font-weight:700}
+p{margin-bottom:13px}
+.lead{font-size:19px;color:#494047;line-height:1.55;margin-bottom:20px}
+.muted{color:var(--muted)}
+.small{font-size:15px}.tiny{font-size:13px;color:var(--faint)}
+strong,b{font-weight:750}
+.article{font-size:19px;line-height:1.8}
+.article p{margin-bottom:15px}
+.article p:last-child{margin-bottom:0}
+.stage-block{border-top:1px solid var(--line);padding-top:23px;margin-top:27px}
+.stage-block:first-child{border-top:0;margin-top:0;padding-top:0}
+hr{height:1px;background:var(--line);border:0;margin:23px 0}
+.avatar{display:grid;place-items:center;flex:none;width:106px;min-height:118px;border-radius:10px;font:700 45px/1 Georgia,serif;color:#4e3e49;border:1px solid #d5c9d0}
+.avatar.alex{background:#dcd5d8}.avatar.sophie{background:#e8dadd}.avatar.mia{background:#e4d8d1}
+.person{display:flex;align-items:flex-start;gap:20px;border-top:1px solid var(--line);padding:21px 0}
+.person:first-child{border-top:0;padding-top:0}
+.person p{font-size:17px;margin:0;line-height:1.73}
+.person h3{margin-bottom:6px}
+.person .person-meta{font-size:14px;font-weight:600;color:var(--plum);margin-bottom:8px}
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:19px 21px}
+.note p:last-child{margin-bottom:0}
+.inventory{width:100%;border-collapse:collapse;font-size:17px;table-layout:auto}
+.inventory th,.inventory td{padding:10px 10px 10px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.inventory td:last-child,.inventory th:last-child{text-align:right;padding-right:2px}
+.inventory thead th{color:var(--plum);font-size:14px;font-weight:750}
+.inventory tr:last-child td{border-bottom:0}
+.table-scroll{overflow:auto}
+.question{padding:16px 0;border-bottom:1px solid var(--line)}
+.question:first-child{padding-top:0}
+.question:last-child{border-bottom:0}
+.q-label{display:block;font-weight:650;font-size:18px;line-height:1.5;margin:0 0 10px}
+.opt-group{display:grid;gap:7px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px 13px;font-size:17px;line-height:1.45;cursor:pointer}
+.opt:has(input:checked){background:var(--active);border-color:#aa92a4}
+.opt input{margin-top:5px;accent-color:var(--plum);min-width:16px;min-height:16px}
+.opt.good{border-color:#9bb39f;background:#e8f0e9}
+.opt.bad{border-color:#c89aa2;background:#f3e7e8}
+.feedback{margin:7px 0 0;font-size:14px;color:var(--bad);font-weight:650}
+.feedback.good{color:var(--good)}
+.checkline{display:flex;gap:12px;justify-content:flex-end;align-items:center;margin-top:18px;flex-wrap:wrap}
+.result-note{font-size:14px;color:var(--muted)}
+.btn{appearance:none;display:inline-flex;justify-content:center;align-items:center;gap:6px;border:1px solid var(--plum-dark);background:var(--plum-dark);color:#f7f3f3;border-radius:9px;padding:10px 17px;font-size:15px;font-weight:650;line-height:1.3;text-decoration:none}
+.btn:hover{background:#624a5c}
+.btn.secondary{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btn.secondary:hover{background:var(--soft)}
+.btn.smallbtn{padding:6px 10px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.single-line{padding:12px 0;border-bottom:1px solid var(--line);font-size:18px;line-height:2.1}
+.single-line:last-child{border-bottom:0}
+.fill{width:min(230px,75%);max-width:100%;background:var(--paper);border:1px solid #cfc3c9;border-radius:7px;padding:7px 10px;font-size:17px;color:var(--ink);min-height:42px;vertical-align:middle;margin:2px 3px}
+.fill.smfill{width:min(155px,75%)}
+.fill.correct{background:#e7efe8;border-color:#94af9d}.fill.incorrect{background:#f4e8e9;border-color:#bf969f}
+.answerline{font-size:14px;color:var(--bad);margin:2px 0 7px;font-weight:650}
+.sentence-blank{display:inline-block;vertical-align:middle;width:min(205px,70vw);background:var(--paper);border:1px solid #cfc3c9;border-radius:7px;padding:7px 9px;margin:3px 4px;line-height:1.25;color:var(--ink);font-size:16px}
+.sentence-blank.correct{background:#e7efe8;border-color:#94af9d}.sentence-blank.incorrect{background:#f4e8e9;border-color:#bf969f}
+.written{width:100%;border:1px solid #cec3c8;border-radius:10px;background:var(--paper);font-size:17px;min-height:82px;padding:12px 13px;resize:vertical;color:var(--ink)}
+.written-short{min-height:52px}
+.prompt-row{margin-bottom:18px}
+.prompt-row label{display:block;font-size:17px;font-weight:650;margin-bottom:6px}
+.choices{display:grid;gap:9px;margin:14px 0}
+.decision{display:flex;align-items:flex-start;gap:13px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:14px 15px;color:var(--ink);font-size:17px;line-height:1.5}
+.decision:hover{border-color:#bba9b5;background:var(--soft)}
+.decision.selected{background:var(--active);border-color:#a98da1}
+.letter{font-weight:800;color:var(--plum);width:23px;flex:none}
+.consequence{margin:13px 0 0;padding:13px 0 0;border-top:1px solid var(--line);font-size:16px;color:var(--plum-dark)}
+.chat{display:grid;gap:13px;max-width:760px}
+.msg{background:var(--soft);border-radius:10px;padding:13px 16px;font-size:17px;line-height:1.62}
+.msg strong{font-size:13px;color:var(--plum);letter-spacing:.035em;display:block;margin-bottom:5px}
+.msg p{margin:0}
+.msg.yours{background:var(--active);margin-left:7%}
+.chat-composer{display:flex;gap:9px;align-items:stretch}
+.chat-composer textarea{min-height:55px;max-height:100px;flex:1}
+.chat-composer button{align-self:flex-end}
+.chapter-steps{font-size:16px;color:var(--muted);margin:12px 0}
+.token-set{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0 14px}
+.token{border:1px solid var(--line);background:var(--paper);padding:7px 11px;border-radius:8px;color:var(--ink);font-size:16px}
+.token:hover{background:var(--active)}
+.token-place{min-height:50px;border-bottom:1px solid #bcaeb6;display:flex;flex-wrap:wrap;gap:7px;padding:5px 0;margin-bottom:9px}
+.token-place .token{background:var(--active)}
+.token-empty{font-size:15px;color:var(--faint);padding:8px 0}
+.order-list{display:grid;gap:8px}
+.order-item{display:flex;align-items:center;gap:11px;background:var(--paper);border:1px solid var(--line);padding:12px 13px;border-radius:9px}
+.order-item .ordertext{flex:1;font-size:17px;line-height:1.45}
+.order-index{font-size:13px;font-weight:700;color:var(--plum);min-width:20px}
+.order-ctrl{padding:3px 10px;font-size:19px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);line-height:1.4}
+.order-ctrl:disabled{opacity:.3;cursor:default}
+.score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:640px;margin:20px 0}
+.score-item{border-top:1px solid var(--line);padding:12px 0}
+.score-item b{display:block;font-size:27px;font-weight:750}
+.score-item span{font-size:15px;color:var(--muted)}
+.ending{font-family:Georgia,"Times New Roman",serif;font-size:30px;font-weight:700;line-height:1.25;margin:18px 0 12px}
+.clues{margin:12px 0;padding-left:22px;font-size:17px}.clues li{margin:5px 0}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.footer-pages{color:var(--faint);font-size:14px}
+.pair{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media (max-width:740px){body{font-size:17px}.header-inner{padding:10px 15px;gap:8px}.brand{font-size:13px}.header-right{gap:7px}.jump{max-width:150px;min-width:0;font-size:13px;padding:7px}.pagecount{font-size:12px}main{padding:24px 17px 40px}.person{gap:13px}.person .avatar{width:76px;min-height:90px;font-size:35px}.person p{font-size:16px}.two-col{grid-template-columns:1fr}h1{font-size:32px}.article{font-size:17px}.q-label{font-size:17px}.opt{font-size:16px}.note{padding:14px 15px}.inventory{font-size:15px}.btn{padding:10px 12px;font-size:14px}.msg{font-size:16px;padding:11px 12px}.single-line{font-size:17px}.sentence-blank{width:min(180px,64vw)}.chat-composer{flex-direction:column}.chat-composer button{align-self:flex-end}}
+@media (max-width:420px){.brand{max-width:132px;white-space:normal}.jump{max-width:130px}.pagecount{display:none}.order-ctrl{padding:2px 7px}.person .avatar{width:62px;min-height:80px;font-size:28px}.score-grid{gap:8px}}
+
+
+:root{--bg:#f1ece9;--paper:#f8f3f0;--soft:#ece5e3;--soft2:#e8dfe1;--ink:#332b30;--muted:#6d6065;--line:#d8cdcf;--plum:#76566b;--active:#e7dce2;--good:#416d53;--bad:#9d4c55}
+body{font-family:Tahoma,"Trebuchet MS",Verdana,sans-serif;background:var(--bg)}
+body:has(.sidebar.open){overflow:hidden}
+#app{display:flex;min-height:100vh;align-items:stretch}
+.sidebar{width:242px;flex:0 0 242px;height:100vh;position:sticky;top:0;display:flex;flex-direction:column;background:#eee7e5;border-right:1px solid var(--line);z-index:25}
+.sidebar .brand{white-space:normal;padding:27px 19px 24px;font-size:15px;letter-spacing:0}
+.sidebar nav{padding:0 11px 20px;overflow:auto;flex:1;scrollbar-width:thin}
+.navitem{width:100%;display:flex;align-items:center;gap:11px;text-align:left;border:0;border-radius:8px;background:transparent;color:#655c61;padding:10px 11px;margin:2px 0;font:15px/1.3 Tahoma,"Trebuchet MS",sans-serif;cursor:pointer}
+.navitem:hover{background:#e8dfe1}.navitem.active{background:#ddcfd8;color:#352a34;font-weight:700}
+.navnum{font-size:12px;min-width:28px;height:27px;border:1px solid #d4c5cc;border-radius:6px;display:grid;place-items:center;color:#71616c}
+.navitem.active .navnum{background:#705569;color:#f8f0f3;border-color:#705569}
+.navitem.seen:not(.active) .navnum{border-color:#b9adb4}
+.maincolumn{flex:1;min-width:0}
+header{position:relative;top:auto;background:transparent;border:0}
+.header-inner{max-width:980px;padding:19px 30px 0;justify-content:flex-end}
+.header-inner .brand{display:none}
+.header-right{gap:15px}
+.jump{display:none}
+.sound-toggle{border:1px solid var(--line);background:#eee7e5;color:var(--muted);border-radius:8px;font-size:13px;font-weight:650;padding:7px 10px}
+.mobile-toggle{display:none;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-size:15px;padding:8px 12px}
+.scrim{display:none}
+main{max-width:940px;padding:26px 35px 53px}
+.stage-block{padding-top:21px;margin-top:24px}
+.btn{border-radius:8px}.btn:focus-visible{outline-offset:3px}
+.q-label{font-size:17px}.opt{padding:10px 12px;border-color:#d6c9ce}
+.opt.good{background:#e3ece5;border-color:#8da996}
+.opt.bad{background:#f2e3e5;border-color:#c4909b}
+.feedback{margin:5px 0 0}.feedback.good{color:var(--good)}
+.checkline:empty{display:none}
+.entry{display:inline-flex;align-items:stretch;vertical-align:middle;position:relative;margin:3px 4px;max-width:min(310px,78vw)}
+.entry input.fill{margin:0;padding:7px 37px 7px 10px;width:210px;max-width:100%;height:44px;background:var(--paper);border-color:#c5b7bf}
+.entry input.fill.smfill{width:150px}
+.entry .verify{position:absolute;right:4px;top:4px;width:34px;height:36px;border:0;border-radius:6px;background:#d9cbd4;color:#493b47;font:700 20px Georgia,serif;display:grid;place-items:center}
+.entry .verify:hover{background:#cbb6c3}
+.entry .verify:focus-visible{outline:2px solid #705569;outline-offset:0}
+.entry .fill.correct{background:#e2eee5;border-color:#8da996}
+.entry .fill.incorrect{background:#f2e3e5;border-color:#bc8c97}
+.inline-result{font:650 13px/1.5 Tahoma,sans-serif;color:var(--bad);white-space:nowrap;margin-left:4px}
+.inline-result.good{color:var(--good)}
+.sentence-blank{background:var(--paper);border-color:#c5b7bf;min-width:130px}
+.sentence-blank.correct{background:#e2eee5;border-color:#8da996}
+.sentence-blank.incorrect{background:#f2e3e5;border-color:#bc8c97}
+.scene{width:100%;border-radius:11px;background:#e4dad9;overflow:hidden;margin-bottom:22px;border:1px solid var(--line)}
+.scene img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover}
+.avatar{background:transparent!important;border:0;width:92px;height:109px;min-height:109px;border-radius:10px;overflow:hidden}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.person{gap:18px;padding:17px 0}.person p{font-size:16px;line-height:1.65}
+.room-grid,.object-grid,.chore-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:16px 0}
+.room-tile,.object-tile,.chore-tile,.stats-person{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:17px;min-width:0}
+.room-tile{min-height:175px;cursor:pointer;text-align:left;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between}
+.room-tile.active{background:#e8dce2;border-color:#b69ba9}
+.room-tile .room-pic{height:108px;width:100%;display:block;object-fit:cover;border-radius:8px}
+.room-tile b,.object-tile b,.chore-tile b{font-size:17px;display:block;margin:7px 0 4px}
+.room-tile small,.object-tile small,.chore-tile small{font-size:14px;color:var(--muted);line-height:1.4;display:block}
+.room-detail{font-size:16px;min-height:44px;margin:10px 0;color:var(--plum-dark)}
+.object-tile{padding:13px}.object-art{height:94px;display:grid;place-items:center;background:#eae0df;border-radius:8px;margin-bottom:9px}
+.object-art svg{height:84px;max-width:95%;width:150px}
+.object-tile .opt-group{grid-template-columns:1fr;gap:4px}
+.object-tile .opt{padding:7px 9px;font-size:15px}
+.stats-list{display:grid;gap:10px;margin:17px 0}
+.stats-person{display:flex;gap:16px;align-items:center}
+.stats-person .mini{width:68px;flex:0 0 68px;height:84px;border-radius:8px;overflow:hidden}
+.stats-person .mini img{width:100%;height:100%;object-fit:cover;display:block}
+.stats-info{flex:1;min-width:0}.stats-info>strong{font-size:17px}
+.statline{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.statline span{display:inline-flex;background:#e8dfe0;padding:4px 8px;border-radius:5px;font-size:13px;color:#564a51}
+.msg{background:#e9e1df}.msg.yours{background:#e2d5df}
+.chat{gap:10px}.msg p{line-height:1.58}.msg strong{font-size:12px}
+.prompt-row .written{background:var(--paper)}
+.order-item{touch-action:none;user-select:none;cursor:grab;transition:background .12s,border .12s;background:var(--paper)}
+.order-item.dragging{cursor:grabbing;z-index:2;position:relative;opacity:.88;background:#e8dce2;transition:none}
+.order-item.drop-target{border:2px dashed #876b7d;background:#e8dce2}
+.order-dots{display:block;width:15px;color:#806c79;flex:0 0 15px;letter-spacing:-3px;line-height:.7;font-size:21px;font-weight:800}
+.order-list{margin:14px 0}.order-ctrl{display:none}.order-item .ordertext{pointer-events:none}
+.reaction-line{font-size:16px;color:#65505d;margin:9px 0 0}
+.smallprompt{color:var(--muted);font-size:14px;margin:6px 0}
+.chore-tile .dec-mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chore-tile .dec-mini button{font:650 14px Tahoma,sans-serif;padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:#eee6e6;color:var(--ink)}
+.chore-tile .dec-mini button.selected{background:#dbcbd5;border-color:#a98c9d}
+.chore-tile .reaction{font-size:13px;color:var(--plum-dark);margin:7px 0 0}
+.coin-scene{border:1px solid var(--line);border-radius:10px;background:#e9dfdd;padding:18px;margin:14px 0}
+.coin-scene p:last-child{margin-bottom:0}
+.timeline-hint{font-size:14px;color:var(--muted)}
+.score-grid{max-width:650px}.score-item{border-color:var(--line)}
+.ending{font-family:Georgia,"Times New Roman",serif}
+@media (max-width:860px){.sidebar{width:215px;flex-basis:215px}main{padding:23px 24px 44px}.header-inner{padding:14px 24px 0}}
+@media (max-width:700px){body{font-size:17px}.sidebar{position:fixed;left:0;top:0;transform:translateX(-104%);height:100dvh;width:285px;max-width:85vw;transition:transform .19s ease;z-index:99}.sidebar.open{transform:translateX(0)}.scrim.visible{display:block;position:fixed;inset:0;background:#29202772;z-index:96}.header-inner{justify-content:space-between;padding:11px 15px 3px}.mobile-toggle{display:inline-flex}.header-inner .brand{display:none}main{padding:14px 16px 38px}.person{gap:12px}.person .avatar{width:79px;height:94px;min-height:94px}.person p{font-size:15px}.room-grid,.object-grid,.chore-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.room-tile,.object-tile,.chore-tile{padding:11px;min-height:auto}.room-tile .room-pic{height:56px}.room-tile b,.object-tile b,.chore-tile b{font-size:15px}.room-tile small,.object-tile small,.chore-tile small{font-size:13px}.stats-person{padding:13px}.article{font-size:17px}.opt{font-size:16px}.single-line{font-size:17px}.entry .fill{width:156px!important}.sentence-blank{min-width:118px;max-width:210px}.chat-composer{flex-direction:row}.chat-composer button{align-self:stretch}.scene svg{max-height:200px}}
+@media (max-width:420px){.room-grid,.object-grid,.chore-grid{grid-template-columns:1fr 1fr}.object-tile .opt{font-size:14px;padding:7px}.stats-person{gap:10px}.stats-person .mini{width:58px;flex-basis:58px}.statline span{font-size:12px}.entry .fill{width:134px!important}.inline-result{font-size:12px}.order-item{padding:10px 9px}.order-item .ordertext{font-size:15px}}
+
+
+.group-avatar{background:#d6c2ce;color:#513f4e;width:37px;height:37px;border-radius:50%;display:grid;place-items:center;font:800 12px Tahoma,sans-serif;flex:none}
+.phone{width:min(510px,100%);margin:18px auto 10px;background:#e8e0de;border:6px solid #55434f;border-radius:33px;overflow:hidden;color:#302a30}
+.phone-status{height:28px;display:flex;align-items:center;justify-content:space-between;padding:1px 18px;font:700 11px/1 Tahoma,sans-serif;background:#f4eeeb;color:#665760}
+.phone-status-icons{letter-spacing:1px;font-size:12px}
+.phone-contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 11px 9px;background:#f4eeeb;border-bottom:1px solid #d6cacd}
+.phone-contact{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;background:transparent;border:1px solid transparent;border-radius:13px;padding:6px 3px;color:#62545d;font:700 12px Tahoma,sans-serif}
+.phone-contact img{width:27px;height:27px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.phone-contact.selected{background:#e5d7df;border-color:#cdb6c4;color:#3e303a}
+.phone-head{display:flex;align-items:center;gap:10px;padding:10px 15px;background:#f5efed;border-bottom:1px solid #d8cdd0}
+.phone-head img{height:36px;width:36px;border-radius:50%;object-fit:cover;flex:none}
+.phone-head strong{font:700 16px/1.35 Tahoma,sans-serif;display:block}
+.phone-head small{color:#80717b;font:400 12px/1.5 Tahoma,sans-serif;display:block}
+.phone-thread{height:355px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:11px;padding:20px 15px 16px;background:#e9e2df;scrollbar-width:thin}
+.phone-date{text-align:center;font:700 11px/1.5 Tahoma,sans-serif;color:#887782;padding:3px 0 6px}
+.phone-message{max-width:84%;width:max-content;border-radius:15px 15px 15px 5px;background:#f8f3f0;padding:10px 12px;color:#3a3238;font-size:15px;line-height:1.55;border:1px solid #e0d5d4;overflow-wrap:anywhere;white-space:pre-wrap}
+.phone-message.mine{align-self:flex-end;background:#d9c7d3;border-color:#cbb6c3;border-radius:15px 15px 5px 15px}
+.phone-message .who{display:block;font:750 11px/1.4 Tahoma,sans-serif;letter-spacing:.01em;color:#846a7b;margin-bottom:4px}
+.phone-prompts{padding:10px 12px 9px;background:#f0e9e6;border-top:1px solid #d9cdcf}
+.phone-prompts-label{font:700 11px/1.35 Tahoma,sans-serif;color:#786973;margin-bottom:7px}
+.prompt-chips{display:flex;gap:6px;flex-wrap:wrap}
+.prompt-chip{border:1px solid #c9b9c1;background:#f8f3f0;color:#6b5264;border-radius:18px;padding:7px 10px;font:650 12px/1.35 Tahoma,sans-serif;max-width:100%;text-align:left}
+.prompt-chip:hover,.prompt-chip:focus-visible{background:#e7dce2}
+.phone-compose{display:flex;align-items:center;gap:8px;padding:10px 12px 12px;background:#f5efed;border-top:1px solid #d6cacc}
+.phone-compose input{flex:1;min-width:0;width:100%;border:1px solid #cabbc4;background:#fffaf7;border-radius:22px;padding:10px 12px;min-height:43px;color:#332b30;font:15px/1.35 Tahoma,sans-serif}
+.phone-send{width:43px;height:43px;flex:0 0 43px;border-radius:50%;border:0;background:#705569;color:#f8f1f3;font:700 21px/1 Georgia,serif;display:grid;place-items:center}
+.phone-send:hover{background:#55414f}
+.phone-send:disabled{opacity:.5}
+.phone-caption{font:13px/1.55 Tahoma,sans-serif;text-align:center;color:#796b71;margin:8px 0 20px}
+.phone-state{font-size:14px;line-height:1.5;color:#65525e;margin:13px 0 0;text-align:center}
+.timeline-check{margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.timeline-check .feedback{margin:0}
+@media (max-width:700px){.phone{width:100%;border-width:4px;border-radius:27px}.phone-thread{height:330px}.phone-contacts{padding:8px 7px}.phone-contact{font-size:11px;gap:5px}.phone-contact img{width:24px;height:24px}.prompt-chip{font-size:12px}.phone-message{max-width:90%}}
+.friends-meaning .sentence-blank{width:min(100%,410px);max-width:100%;margin-left:0}
+
+:root{--accent:#76566b;--panel:#f8f3f0;--faded:#e8dfe1;--fresh:#426d52}
+body{font-family:Tahoma,"Trebuchet MS",Verdana,sans-serif}
+#lesson{min-height:500px}
+.lead{max-width:780px}
+.micro{font-size:13px;font-weight:700;letter-spacing:.075em;text-transform:uppercase;color:var(--plum)}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.1em;color:var(--plum);text-transform:uppercase}
+.heroAI{display:grid;grid-template-columns:1.04fr .96fr;min-height:286px;background:#d9cfce;border:1px solid var(--line);border-radius:11px;overflow:hidden;margin-bottom:26px}
+.heroAI .heroCopy{padding:27px 28px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.heroAI strong{font:700 clamp(26px,3.8vw,42px)/1.18 Georgia,"Times New Roman",serif;color:#3c303a;letter-spacing:-.025em}
+.heroAI span{font-size:16px;line-height:1.5;color:#685960;max-width:360px}
+.heroAI img{width:100%;height:100%;object-fit:cover;min-height:255px;display:block}
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:17px 0}
+.topic-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);min-width:0}
+.topic-card img{width:100%;height:165px;object-fit:cover;display:block;background:#d5c9ca}
+.topic-card .topic-inside{padding:13px}
+.topic-card h3{margin:0 0 7px;font-size:17px}
+.topic-card .trigger{width:100%;margin-top:7px}
+.trigger{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:8px 12px;border:1px solid #c9b9c3;border-radius:7px;background:#eee6e8;color:#483843;font-weight:700;font-size:14px;cursor:pointer}
+.trigger:hover{background:#e5d7df}
+.revealed{margin-top:11px;padding:12px 14px;background:#f0e9e7;border-left:3px solid #927489;border-radius:2px 6px 6px 2px;color:#433741;font-size:16px}
+.revealed p:last-child{margin-bottom:0}
+.discussion{padding:14px 0;border-top:1px solid var(--line);margin-top:13px}
+.discussion h3{margin-bottom:10px}
+.talk-list{margin:0;padding-left:22px;font-size:17px;line-height:1.65}
+.talk-list li{margin:8px 0}
+.talk-list li:first-child{margin-top:0}
+.talk-list li:last-child{margin-bottom:0}
+.speaking{background:#ece3e6;border:1px solid #d5c7ce;border-radius:9px;padding:16px 19px;margin:20px 0}
+.speaking strong{display:block;color:#624a5c;font-size:13px;text-transform:uppercase;letter-spacing:.065em;margin-bottom:5px}
+.speaking p{margin:0;font-size:17px;color:#372e36}
+.survey-block{margin:14px 0;padding:16px 0;border-bottom:1px solid var(--line)}
+.survey-block p{margin:0 0 12px;font-size:17px;font-weight:700}
+.pill-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.pill{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid #c9bdc2;border-radius:8px;background:#f7f2ef;color:#51454b;font:650 14px/1.3 Tahoma,sans-serif;text-align:center;cursor:pointer}
+.pill:hover{background:#eee3e7}
+.pill.selected{background:#76566b;color:#fff4f8;border-color:#76566b}
+.pill.good{background:#e3ede5;color:#3c694a;border-color:#9bb6a3}
+.pill.bad{background:#f4e3e7;color:#9d4c55;border-color:#d4a0aa}
+.recap{margin:12px 0;padding:18px;border:1px solid var(--line);border-radius:9px;background:#ece4e3}
+.recap b{color:#5d4355}
+.word-bank{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 17px}
+.word-pill{padding:8px 12px;border:1px solid #ccbec6;background:#efe6e9;border-radius:8px;font-size:14px;font-weight:700;color:#574451;cursor:pointer}
+.word-pill:hover{background:#e5d5df}
+.word-pill small{display:block;font:400 12px/1.35 Tahoma,sans-serif;color:#785f70;margin-top:3px}
+.vocab-one{padding:22px 0;border-bottom:1px solid var(--line)}
+.vocab-one:last-child{border-bottom:0}
+.vocab-one .num{font:750 13px Tahoma,sans-serif;color:#806679;margin-bottom:6px;display:block}
+.vocab-one .statement{font-size:19px;font-weight:650;line-height:1.85;margin:0 0 9px}
+.vocab-one .meaning{color:#6b5b65;font-size:14px;margin:6px 0 0}
+.vocab-one .entry{max-width:240px}
+.vocab-one .entry .fill{max-width:210px;width:185px}
+.vocab-one .poll{margin-top:12px;padding:12px 15px;border:1px solid #d8cbd1;background:#f0e8e8;border-radius:8px}
+.vocab-one .poll h4{margin:0;font-size:16px;font-weight:700}
+.vocab-one .poll p{margin:12px 0 0;font-size:16px;line-height:1.6}
+.vocab-one .poll .reaction{margin-top:12px;color:#554250;font-style:italic}
+.faded-lock{font-size:14px;color:#86757e;margin:8px 0}
+.talk-chip{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#87667a;font-weight:750;margin:4px 0 7px}
+.input-line{font-size:18px;line-height:2.1;margin:11px 0;padding:9px 0;border-bottom:1px solid #ddd2d4}
+.input-line .entry .fill{width:195px}
+.input-line .entry .fill.wide{width:260px}
+.grammar-comment{border-top:1px solid var(--line);padding:17px 0}
+.grammar-comment:first-child{border-top:0}
+.grammar-comment .social-handle{font:800 12px Tahoma,sans-serif;color:#876c7d;letter-spacing:.03em}
+.grammar-comment .social-msg{font-size:17px;line-height:1.55;margin:9px 0;background:#eae0df;border-radius:7px;padding:13px 15px}
+.grammar-comment .entry{display:flex;max-width:100%;margin:7px 0;align-items:center}
+.grammar-comment input.fill{width:min(610px,calc(100vw - 130px));flex:1;min-width:0}
+.grammar-comment .inline-result{margin:4px 0;display:block}
+.article-head{border-bottom:1px solid var(--line);padding-bottom:18px;margin:17px 0 16px}
+.article-head h2{font:700 clamp(25px,3.1vw,36px)/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.025em;margin:8px 0 12px}
+.article-head .source{color:#776771;font-size:14px}
+.article-body{font-size:18px;line-height:1.82}
+.article-body p{margin:0 0 17px}
+.article-body b{color:#634b5c}
+.article-clause{margin:22px 0}
+.article-clause button{margin:3px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:19px 0}
+.stat{padding:22px 13px;text-align:center;background:#eae1e3;border:1px solid var(--line);border-radius:9px}
+.stat b{display:block;font:700 40px/1 Georgia,serif;color:#624658}
+.stat span{font-size:14px;line-height:1.35;color:#675560;display:block;margin:10px 0 0}
+.match-source{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.match-source button{min-width:95px}
+.match-target{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:14px 0;font-size:16px;line-height:1.45}
+.match-target .drop-area{min-height:44px;min-width:106px;display:flex;align-items:center;justify-content:center;border:1px dashed #aa94a2;border-radius:7px;color:#665760;background:#f8f3f0;padding:8px 10px;font-size:15px}
+.match-target .drop-area.filled{border-style:solid;background:#e6dae1}
+.match-target .drop-area.good{border-color:#9cb7a3;background:#e4eee6;color:#456b53}
+.match-target .drop-area.bad{border-color:#d4a0aa;background:#f2e4e6;color:#9d4c55}
+.video-frame{position:relative;aspect-ratio:16/9;background:#d5c8ce;border-radius:10px;border:1px solid var(--line);overflow:hidden;margin:17px 0 13px}
+.video-frame iframe{width:100%;height:100%;border:0;display:block}
+.video-start{display:flex;align-items:center;justify-content:center;height:100%;min-height:250px;flex-direction:column;gap:12px;background:#ddd1d7;text-align:center;padding:15px}
+.video-start strong{font:700 24px/1.25 Georgia,serif}
+.video-start .play-btn{width:70px;height:53px;border:0;border-radius:13px;background:#644c5b;color:white;font-size:25px}
+.video-caption{font-size:13px;color:var(--muted);margin:7px 0 12px}
+.video-questions .question{margin:0}
+.case-box{border:1px solid var(--line);border-radius:10px;background:#f8f3f0;margin:18px 0;overflow:hidden}
+.case-head{padding:14px 16px;background:#e8dfe1;border-bottom:1px solid var(--line);font-size:13px;text-transform:uppercase;letter-spacing:.05em;font-weight:800;color:#674d5e}
+.case-msg{padding:16px;font-size:18px;line-height:1.55}
+.case-msg .speaker{font-size:13px;font-weight:800;color:#886c7c;margin-bottom:5px}
+.case-inside{padding:0 16px 16px}
+.dilemma{border-bottom:1px solid var(--line);padding:24px 0}
+.dilemma:last-child{border-bottom:0}
+.dilemma h3{font-size:21px}
+.dilemma .narrative{font-size:17px;line-height:1.72}
+.twist{background:#ebe1e3;padding:15px 18px;border-radius:8px;border-left:3px solid #886d7d;margin-top:14px}
+.twist b{color:#654a5d}
+.speech-help{margin:18px 0;border:1px solid var(--line);padding:13px 16px;background:#eee7e5;border-radius:8px}
+.speech-help summary{cursor:pointer;font-weight:700;color:#62495d}
+.speech-help p{margin:9px 0 0;font-size:16px;line-height:1.8}
+.tokens{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.token2{background:#f8f3f0;color:#3d313c;border:1px solid #cabdc4;border-radius:7px;padding:8px 11px;font-size:16px;cursor:pointer}
+.token2:hover{background:#e4d8e0}
+.token2.used{opacity:.3;cursor:default}
+.build-slot{display:flex;min-height:53px;align-items:center;gap:7px;border-bottom:2px solid #bca8b4;margin:8px 0 11px;padding:5px;flex-wrap:wrap}
+.build-word{background:#dfd1db;border:1px solid #bca5b2;border-radius:6px;padding:7px 9px;font-size:15px;cursor:pointer}
+.build-row{padding:17px 0;border-bottom:1px solid var(--line)}
+.build-row:last-child{border:0}
+.build-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.build-result{font-size:14px;font-weight:700;color:var(--bad)}
+.build-result.good{color:var(--good)}
+.debate-grid{display:grid;gap:13px;margin:18px 0}
+.debate{padding:20px;border:1px solid var(--line);background:#f7f1ef;border-radius:9px}
+.debate .debatelabel{font-size:12px;color:#775d6e;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.debate h3{font:700 22px/1.35 Georgia,"Times New Roman",serif;margin:0 0 10px}
+.debate .debate-extra{margin:14px 0 0;padding-top:13px;border-top:1px solid var(--line)}
+.teacherline{font-size:15px;color:#69545f;margin:6px 0}
+.lesson-end{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.file-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;margin-top:18px}
+.textlink{font-weight:750;font-size:14px;color:#6b5264;text-decoration:underline;text-underline-offset:2px}
+.errorhint{color:#9e4b54;font-size:14px;font-weight:650}
+@media (max-width:900px){.heroAI .heroCopy{padding:21px}.heroAI strong{font-size:30px}}
+@media (max-width:730px){.topic-grid{grid-template-columns:1fr 1fr}.topic-card img{height:130px}.heroAI{grid-template-columns:1fr;min-height:0}.heroAI img{height:210px;min-height:0;grid-row:1}.heroAI .heroCopy{padding:18px 20px}.heroAI strong{font-size:28px}.stats{gap:7px}.stat b{font-size:31px}.stat span{font-size:13px}.video-start{min-height:160px}.match-target .drop-area{min-width:86px}.article-body{font-size:17px}}
+@media (max-width:470px){.topic-grid{grid-template-columns:1fr}.topic-card{display:flex;flex-direction:row}.topic-card img{width:41%;height:auto;min-height:122px}.topic-card .topic-inside{flex:1}.topic-card .trigger{padding:7px 8px;font-size:12px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.stat{padding:15px 8px}.pill{padding:8px 10px;font-size:13px}.vocab-one .statement{font-size:17px}.vocab-one .entry{margin:5px 0}.input-line{font-size:17px;line-height:1.8}.input-line .entry{display:inline-flex}.video-frame{aspect-ratio:16/10}.video-start strong{font-size:19px}.match-target{font-size:14px}.article-head h2{font-size:26px}}
+
+.article-hero{height:215px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#d9cecf;margin:16px 0 18px}.article-hero img{display:block;width:100%;height:100%;object-fit:cover}.chat .entry input.fill{width:min(192px,58vw)!important}.grammar-comment .entry input.fill{width:min(590px,calc(100vw - 120px))!important}
+
+/* Slimmer editorial layout, with actual photographic content */
+.maincolumn main{padding-top:18px}
+#lesson>h1{margin-top:5px;margin-bottom:21px}
+.sidebar .brand{padding-bottom:17px}
+.header-inner{padding-top:13px}
+.maincolumn footer{margin-top:24px}
+.vocab-one{padding:18px 0}
+.vocab-one .poll{margin-top:11px}
+.vocab-one .meaning{margin:4px 0 0}
+.speaking{padding:11px 15px;margin:12px 0}
+.speaking p{font-size:15px}
+.article-head{margin-top:6px}
+.article-head h2{margin-top:0}
+.photo-banner,.visual-strip{overflow:hidden;border-radius:10px;border:1px solid var(--line);margin:0 0 20px;background:#d7cdcb}
+.photo-banner{height:175px}
+.photo-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.visual-strip{height:170px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--line)}
+.visual-strip.single{grid-template-columns:1fr}
+.visual-strip img{display:block;width:100%;height:100%;min-width:0;object-fit:cover}
+.video-photo{background:#d6cbce url('https://images.pexels.com/photos/30530415/pexels-photo-30530415.jpeg?auto=compress&cs=tinysrgb&w=1100') center / cover no-repeat;position:relative;isolation:isolate;color:#f8f4f3;text-shadow:0 1px 5px #271c24}
+.video-photo::before{content:'';position:absolute;inset:0;background:#211a26a6;z-index:-1}
+.video-photo .small{color:#f7eeee}
+.dilemma{display:flow-root;padding:19px 0 23px}
+.dilemma-image{display:block;float:right;width:36%;height:156px;object-fit:cover;border-radius:9px;margin:0 0 12px 19px;background:#d6cbce}
+.dilemma .pill-row,.dilemma .twist{clear:both}
+.debate{min-height:132px;display:flow-root;overflow:hidden}
+.debate-image{width:160px;height:118px;object-fit:cover;float:right;border-radius:7px;margin:0 0 10px 18px;background:#d8cece}
+.debate h3{margin-top:5px}
+.debate-extra{clear:both}
+.eyebrow,.micro{display:none}
+.debate .debatelabel{display:none}
+.vocab-one .num,.faded-lock{display:none}
+@media (max-width:730px){.maincolumn main{padding-top:12px}.photo-banner{height:148px}.visual-strip{height:135px}.dilemma-image{height:135px;width:40%;margin-left:12px}.debate-image{width:128px;height:105px}}
+@media (max-width:470px){.photo-banner{height:122px}.visual-strip{height:116px}.dilemma-image{float:none;width:100%;height:138px;margin:0 0 14px}.debate-image{width:105px;height:93px;margin-left:12px}.heroAI .heroCopy{gap:7px}}
+
+:root{--bg:#f4efeb;--paper:#fbf7f3;--soft:#eee6e3;--soft2:#e8dfe2;--ink:#30272c;--muted:#6d6066;--line:#d8cbca;--plum:#73576a;--plum-dark:#473743;--active:#e7dce2}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,"Trebuchet MS",Verdana,sans-serif}
+.sidebar{background:#eee6e2;border-color:var(--line)}
+.sidebar .brand{font-family:Georgia,"Times New Roman",serif;font-size:23px;letter-spacing:-.03em;padding:27px 23px 20px}
+.sidebar nav{padding:0 12px 24px}.navitem{padding:11px 9px;line-height:1.35}.navitem.active{background:#dfd0d9}.navnum{border-radius:5px}
+.maincolumn{background:var(--bg)}
+.header-inner{max-width:970px;padding:20px 36px 0}
+.maincolumn main{max-width:970px;padding:25px 36px 55px}
+#lesson>h1,.heroAI h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,4.6vw,52px);font-weight:700;letter-spacing:-.045em;line-height:1.06;color:var(--ink)}
+#lesson>h1{margin:0 0 23px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+h2{font-size:25px;line-height:1.25;letter-spacing:-.025em}h3{font-size:19px}
+.lead{font-size:19px;line-height:1.65;color:#564a51;max-width:100%;margin-bottom:20px}
+.heroAI{display:flex;flex-direction:column;min-height:0;background:transparent;border:0;border-radius:0;margin:0 0 27px;gap:17px}
+.heroAI .heroCopy{display:block;padding:0 0 15px;border-bottom:1px solid var(--line)}
+.heroAI h1{margin:0 0 13px;max-width:780px}
+.heroAI span{display:block;font-size:20px;line-height:1.55;max-width:740px;color:var(--muted)}
+.heroAI img{width:100%;height:auto;min-height:0;aspect-ratio:2.05;object-fit:cover;border-radius:8px;object-position:center 45%}
+.photo-banner,.visual-strip,.article-hero{margin:0 0 23px;border:0;border-radius:8px;overflow:hidden;background:#e4d8d6}
+.photo-banner,.article-hero{height:auto;aspect-ratio:2.65}
+.article-hero{aspect-ratio:2.2}
+.photo-banner img,.article-hero img,.visual-strip img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.visual-strip{height:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:transparent}
+.visual-strip img{aspect-ratio:1.85;min-width:0;height:auto;border-radius:7px;background:#e4d8d6}
+.visual-strip.single{grid-template-columns:1fr}
+.topic-grid{display:block;margin:12px 0 24px}
+.topic-card{display:grid;grid-template-columns:minmax(155px,32%) 1fr;gap:19px;align-items:start;padding:17px 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0}
+.topic-card:last-child{border-bottom:1px solid var(--line)}
+.topic-card img{width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;border-radius:7px}
+.topic-card .topic-inside{padding:3px 0 0;min-width:0}
+.topic-card h3{font-size:22px;font-family:Georgia,"Times New Roman",serif;margin:0 0 6px}
+.topic-card .small{font-size:16px;line-height:1.55}
+.topic-card .trigger{width:auto;margin:0}
+.stage-block{margin-top:30px;padding-top:24px}
+.discussion{padding:12px 0 0;margin-top:8px;border-top:0}
+.discussion h3{font-size:18px}
+.question{padding:18px 0}.q-label{font-size:18px;line-height:1.55}
+.opt-group{gap:8px}.opt{width:100%;text-align:left;color:var(--ink);padding:12px 15px;background:var(--paper);line-height:1.45;border-color:#d6c9cc;min-height:46px;cursor:pointer;align-items:center}
+.opt:hover{border-color:#ac94a3;background:#f0e7e8}.opt.good:hover{background:#e3ece5}.opt.bad:hover{background:#f2e3e5}
+.pill,.trigger,.word-pill,.token2,.btn,.sound-toggle{border-radius:7px}
+.pill{min-height:42px;font-size:15px}.trigger{min-height:39px;font-size:14px}.word-pill{font-size:15px;padding:9px 13px}
+.revealed,.twist{border:1px solid var(--line);border-radius:8px;background:#eee5e4;padding:15px 16px}
+.recap,.speaking{background:#eee5e3;border-color:var(--line);padding:15px 17px;border-radius:8px}
+.speaking p{font-size:16px}
+.article-head{margin:0 0 19px;padding:0 0 15px;border-bottom:1px solid var(--line)}
+.article-head h2{font:700 clamp(29px,4vw,43px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:0 0 13px}
+.article-head .source{font-size:13px;color:var(--muted)}
+.article-body{font:19px/1.82 Georgia,"Times New Roman",serif;color:#332c30}
+.article-body p{margin:0 0 15px}.article-body b{color:#5d4154}
+.article-clause{margin:0 0 24px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.article-clause:last-child{border-bottom:0}
+.article-clause:first-child p:first-child::first-letter{float:left;font-size:3.1em;font-weight:700;line-height:.87;margin:7px 8px 0 0;color:var(--plum)}
+.article-clause .revealed{font:16px/1.65 Tahoma,"Trebuchet MS",sans-serif}
+.article-clause .trigger{font-family:Tahoma,"Trebuchet MS",sans-serif}
+.stats{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0}
+.stat{border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;padding:20px 9px}
+.stat:last-child{border-right:0}.stat b{font-size:clamp(31px,5vw,47px)}
+.dilemma{display:flow-root;padding:23px 0 27px}
+.dilemma-image,.debate-image{width:34%;height:auto;aspect-ratio:1.55;object-fit:cover;border-radius:7px;float:right;margin:0 0 12px 21px}
+.dilemma h3,.debate h3{font:700 25px/1.26 Georgia,"Times New Roman",serif;letter-spacing:-.02em}
+.debate-grid{display:block;margin:15px 0 22px}
+.debate{min-height:0;border:0;border-top:1px solid var(--line);background:transparent;border-radius:0;padding:20px 0;display:flow-root}
+.debate:last-child{border-bottom:1px solid var(--line)}
+.debate-extra{background:#eee5e3;padding:13px 15px;border-radius:7px;border:1px solid var(--line)}
+.case-box,.grammar-comment .social-msg{background:var(--paper)}
+.chat{max-width:100%}.chat .msg{max-width:91%;width:fit-content}.chat .msg.yours{margin-left:auto;background:#e3d6df}
+.video-frame{border-radius:8px}
+.maincolumn footer{margin-top:35px;padding-top:20px;display:grid;grid-template-columns:1fr auto 1fr}
+#prev{justify-self:start}#next{justify-self:end}
+.footer-pages{font-variant-numeric:tabular-nums;font-size:14px}
+@media(min-width:701px){.maincolumn{min-height:100vh}}
+@media(max-width:860px){.maincolumn main{padding:22px 24px 44px}.header-inner{padding:15px 24px 0}}
+@media(max-width:700px){.maincolumn main{padding:15px 16px 38px}.header-inner{padding:12px 16px 5px}#lesson>h1,.heroAI h1{font-size:36px}.heroAI span,.lead{font-size:17px}.heroAI img{aspect-ratio:1.65}.photo-banner{aspect-ratio:2.1}.article-hero{aspect-ratio:1.65}.visual-strip{gap:7px}.visual-strip img{aspect-ratio:1.5}.article-body{font-size:18px;line-height:1.75}.topic-card{gap:12px;grid-template-columns:37% 1fr}.topic-card h3{font-size:19px}.topic-card .small{font-size:15px}.dilemma-image,.debate-image{width:39%;margin-left:13px}.dilemma h3,.debate h3{font-size:22px}.q-label{font-size:17px}.stat:last-child{grid-column:auto}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:470px){.topic-card{display:grid;grid-template-columns:40% 1fr}.topic-card img{width:100%;min-height:0;height:auto;aspect-ratio:1.25}.topic-card .trigger{font-size:13px}.dilemma-image,.debate-image{width:100%;float:none;margin:0 0 13px;aspect-ratio:2.0}.heroAI h1,#lesson>h1{font-size:33px}.pill{font-size:14px}.inline-result{white-space:normal}.article-head h2{font-size:30px}.stat{padding:15px 6px}}
+
+</style>
+</head>
+<body>
+<div id="app">
+<aside id="sidebar" class="sidebar" aria-label="Lesson menu"><div class="brand">KRISTINA</div><nav id="sideNav"></nav></aside>
+<div class="scrim" id="scrim"></div>
+<div class="maincolumn"><header><div class="header-inner"><button class="mobile-toggle" type="button" id="menuToggle" aria-controls="sidebar" aria-expanded="false">☰ Menu</button><div class="header-right"><button type="button" class="sound-toggle" id="soundToggle" aria-label="Toggle sound effects">Sound on</button></div></div></header>
+<main><div id="lesson" aria-live="polite"></div><footer><button type="button" class="btn secondary" id="prev">← Back</button><span class="footer-pages" id="footerCount"></span><button type="button" class="btn" id="next">Next →</button></footer></main></div></div>
+<script>'use strict';
+const KEY='kristina-ng-lesson07-ai-discussion-v1';
+const defaults={page:0,sound:true,answers:{},checked:{},votes:{},survey:{},notes:{},visited:{},revealed:{},dilemmas:{},assignments:{},matchPicked:'',builds:{},buildChecked:{},videoOpen:false};
+let state=structuredClone(defaults);
+try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&typeof old==='object')for(const [k,v] of Object.entries(defaults))state[k]=old[k]!==undefined?old[k]:v}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const esc=(x)=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=(x)=>String(x??'').toLowerCase().trim().replace(/[‘’]/g,"'").replace(/\s+/g,' ').replace(/[.!?]+$/g,'').trim();
+const PHOTOS={hero:'https://images.pexels.com/photos/16094056/pexels-photo-16094056.jpeg?auto=compress&cs=tinysrgb&w=1200',study:'https://images.pexels.com/photos/5905878/pexels-photo-5905878.jpeg?auto=compress&cs=tinysrgb&w=800',art:'https://images.pexels.com/photos/7148005/pexels-photo-7148005.jpeg?auto=compress&cs=tinysrgb&w=800',messages:'https://images.pexels.com/photos/4921407/pexels-photo-4921407.jpeg?auto=compress&cs=tinysrgb&w=800',office:'https://images.pexels.com/photos/9301295/pexels-photo-9301295.jpeg?auto=compress&cs=tinysrgb&w=800',reader:'https://images.pexels.com/photos/8199250/pexels-photo-8199250.jpeg?auto=compress&cs=tinysrgb&w=1200',chat:'https://images.pexels.com/photos/16094057/pexels-photo-16094057.jpeg?auto=compress&cs=tinysrgb&w=800',habits:'https://images.pexels.com/photos/5717259/pexels-photo-5717259.jpeg?auto=compress&cs=tinysrgb&w=800',phoneai:'https://images.pexels.com/photos/30530426/pexels-photo-30530426.jpeg?auto=compress&cs=tinysrgb&w=800',aiapps:'https://images.pexels.com/photos/20870806/pexels-photo-20870806.jpeg?auto=compress&cs=tinysrgb&w=800',firstwords:'https://images.pexels.com/photos/16094046/pexels-photo-16094046.jpeg?auto=compress&cs=tinysrgb&w=800',art2:'https://images.pexels.com/photos/7147737/pexels-photo-7147737.jpeg?auto=compress&cs=tinysrgb&w=800',comments:'https://images.pexels.com/photos/7343000/pexels-photo-7343000.jpeg?auto=compress&cs=tinysrgb&w=800',campus:'https://images.pexels.com/photos/8197503/pexels-photo-8197503.jpeg?auto=compress&cs=tinysrgb&w=1200',research:'https://images.pexels.com/photos/8199133/pexels-photo-8199133.jpeg?auto=compress&cs=tinysrgb&w=800',videoshot:'https://images.pexels.com/photos/30530415/pexels-photo-30530415.jpeg?auto=compress&cs=tinysrgb&w=1200',tenses:'https://images.pexels.com/photos/7653569/pexels-photo-7653569.jpeg?auto=compress&cs=tinysrgb&w=800',case:'https://images.pexels.com/photos/30530419/pexels-photo-30530419.jpeg?auto=compress&cs=tinysrgb&w=800',quant1:'https://images.pexels.com/photos/30530423/pexels-photo-30530423.jpeg?auto=compress&cs=tinysrgb&w=800',quant2:'https://images.pexels.com/photos/9301295/pexels-photo-9301295.jpeg?auto=compress&cs=tinysrgb&w=800',dstudent:'https://images.pexels.com/photos/8199252/pexels-photo-8199252.jpeg?auto=compress&cs=tinysrgb&w=800',dartist:'https://images.pexels.com/photos/7147711/pexels-photo-7147711.jpeg?auto=compress&cs=tinysrgb&w=800',demployee:'https://images.pexels.com/photos/4476635/pexels-photo-4476635.jpeg?auto=compress&cs=tinysrgb&w=800',human:'https://images.pexels.com/photos/9301836/pexels-photo-9301836.jpeg?auto=compress&cs=tinysrgb&w=800',robot:'https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg?auto=compress&cs=tinysrgb&w=800',debEdu:'https://images.pexels.com/photos/8199167/pexels-photo-8199167.jpeg?auto=compress&cs=tinysrgb&w=800',debArt:'https://images.pexels.com/photos/7148005/pexels-photo-7148005.jpeg?auto=compress&cs=tinysrgb&w=800',debFuture:'https://images.pexels.com/photos/8386437/pexels-photo-8386437.jpeg?auto=compress&cs=tinysrgb&w=800'};
+const ARTICLE='https://theconversation.com/most-uni-students-now-use-ai-but-that-doesnt-mean-they-like-it-295170';
+const VIDEO='https://www.youtube.com/watch?v=YnqBUDk9N_8';
+let ac=null;
+function sound(kind){if(!state.sound)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!ac)ac=new A();if(ac.state==='suspended')ac.resume();const t=ac.currentTime;const specs=kind==='good'?[[620,0,.07],[820,.085,.12]]:kind==='bad'?[[300,0,.09],[245,.11,.14]]:kind==='flip'?[[520,0,.045],[710,.053,.055]]:[[430,0,.04]];for(const [hz,delay,dur] of specs){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(hz,t+delay);g.gain.setValueAtTime(.0001,t+delay);g.gain.exponentialRampToValueAtTime(.06,t+delay+.01);g.gain.exponentialRampToValueAtTime(.0001,t+delay+dur);o.connect(g);g.connect(ac.destination);o.start(t+delay);o.stop(t+delay+dur+.01)}}catch(e){}}
+const pages=[];
+let bank={};
+function shuffled(items,key){
+ let seed=2166136261;
+ for(const c of String(key)){seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0}
+ const out=[...items];
+ for(let i=out.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[out[i],out[j]]=[out[j],out[i]]}
+ return out
+}
+function add(title,chapter,min,body){pages.push({title,chapter,min,body})}
+function intro(x){return `<p class="lead">${x}</p>`}
+function photo(url,alt,extra=''){return `<img src="${url}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='${PHOTOS.hero}'}else{this.style.visibility='hidden'}" ${extra}>`}
+function photoStrip(items){return `<div class="visual-strip ${items.length===1?'single':''}">${items.map(([src,alt])=>photo(PHOTOS[src],alt)).join('')}</div>`}
+function photoBanner(key,alt){return `<div class="photo-banner">${photo(PHOTOS[key],alt)}</div>}`}
+
+function section(title,contents){return `<section class="stage-block">${title?`<h2>${title}</h2>`:''}${contents}</section>`}
+function talk(title,qs){return `<div class="discussion"><h3>${title}</h3><ol class="talk-list">${qs.map(q=>`<li>${q}</li>`).join('')}</ol></div>`}
+function help(words){return `<details class="speech-help"><summary>Need help expressing your opinion?</summary><p>${words.join(' &nbsp; · &nbsp; ')}</p></details>`}
+function note(id,label,placeholder='I think...',rows=2){return `<div class="prompt-row"><label for="note_${id}">${label}</label><textarea class="written ${rows===1?'written-short':''}" id="note_${id}" data-note="${id}" rows="${rows}" placeholder="${esc(placeholder)}">${esc(state.notes[id]||'')}</textarea></div>`}
+function reveal(id,label,html,style=''){return `<button class="trigger ${style}" type="button" data-reveal="${id}">${state.revealed[id]?'Hide':'Show'} ${esc(label)}</button>${state.revealed[id]?`<div class="revealed">${html}</div>`:''}`}
+function inlineInput(id,answers,wide=false,placeholder=''){bank[id]={kind:'fill',answers:Array.isArray(answers)?answers:[answers]};const value=state.answers[id]||'',marked=!!state.checked[id],good=bank[id].answers.some(a=>norm(a)===norm(value));return `<span class="entry" data-qid="${id}"><input type="text" autocomplete="off" spellcheck="false" class="fill ${wide?'wide':''} ${marked?(good?'correct':'incorrect'):''}" data-answer="${id}" value="${esc(value)}" placeholder="${esc(placeholder)}" aria-label="Complete the sentence"><button class="verify" type="button" data-verify="${id}" aria-label="Check answer">↵</button></span><span class="inline-result ${marked&&good?'good':''}" data-result="${id}" role="status">${marked?(good?'Correct!':'Try again.') :''}</span>`}
+function fillLine(id,textA,textB,answers,wide=false){return `<div class="input-line">${textA} ${inlineInput(id,answers,wide)} ${textB}</div>`}
+function question(id,stem,opts,correct){bank[id]={kind:'mcq',answers:[String(correct)]};const v=state.answers[id],checked=!!state.checked[id],good=String(v)===String(correct);return `<div class="question"><p class="q-label">${stem}</p><div class="opt-group">${(opts.length===2&&opts.includes("True")?opts.map((op,i)=>({op,i})):shuffled(opts.map((op,i)=>({op,i})),id)).map(({op,i})=>`<button class="opt ${checked&&String(v)===String(i)?good?'good':'bad':''}" data-mcq="${id}" data-value="${i}" type="button" aria-pressed="${String(v)===String(i)}">${esc(op)}</button>`).join('')}</div>${checked?`<p class="feedback ${good?'good':''}" role="status">${good?'Correct!':'Not quite. Choose another.'}</p>`:''}</div>`}
+function singlePoll(id,stem,choices,followup=''){const v=state.survey[id];return `<div class="survey-block"><p>${stem}</p><div class="pill-row">${choices.map(ch=>`<button type="button" class="pill ${v===ch?'selected':''}" data-survey="${id}" data-value="${esc(ch)}" aria-pressed="${v===ch}">${esc(ch)}</button>`).join('')}</div>${v&&followup?`<p class="reaction-line">${followup}</p>`:''}</div>`}
+function mood(id,stem,qs,challenge){const v=state.votes[id];return `<div class="poll"><div class="pill-row">${['Strongly agree','Agree','Disagree','Strongly disagree'].map(o=>`<button class="pill ${v===o?'selected':''}" data-vote="${id}" data-value="${o}" type="button" aria-pressed="${v===o}">${o}</button>`).join('')}</div>${v?`<div class="reaction"><p>${qs}</p>${reveal('chall_'+id,'teacher challenge',`<p>${challenge}</p>`,'')}</div>`:''}</div>`}
+function vocab(id,num,statementA,statementB,answer,meaning,q1,q2){const done=!!state.checked[id]&&(Array.isArray(answer)?answer:[answer]).some(a=>norm(a)===norm(state.answers[id]));return `<div class="vocab-one"><div class="statement">${statementA} ${inlineInput(id,answer)} ${statementB}</div>${done?`<div class="meaning">${esc(Array.isArray(answer)?answer[0]:answer)} · ${meaning}</div>${mood('vote_'+id,'Do you agree?',q1,q2)}`:''}</div>`}
+function glossary(words){return `<div class="word-bank">${shuffled(words,words.map(w=>w[0]).join("|")).map(([en,ru])=>`<button type="button" class="word-pill" data-word="${esc(en)}">${esc(en)}<small>${esc(ru)}</small></button>`).join('')}</div>`}
+function choice(id,opts,after){const v=state.survey[id];return `<div class="pill-row">${(id.startsWith('case')?shuffled(opts,id):opts).map(x=>`<button type="button" class="pill ${v===x?'selected':''}" data-survey="${id}" data-value="${esc(x)}" aria-pressed="${v===x}">${esc(x)}</button>`).join('')}</div>${v&&after?`<div class="revealed">${after}</div>`:''}`}
+function dilemma(id,title,story,twist,firstQ,twistQ,discussion){const before=state.dilemmas[id]||'',after=state.dilemmas[id+'_after']||'';const buttons=(s,key)=>`<div class="pill-row">${['Acceptable','Questionable','Unacceptable'].map(label=>`<button class="pill ${s===label?'selected':''}" type="button" data-dilemma="${key}" data-value="${label}">${label}</button>`).join('')}</div>`;return `<div class="dilemma">${photo(PHOTOS[{d1:"dstudent",d2:"dartist",d3:"demployee"}[id]],title + " situation",'class="dilemma-image"')}<h3>${title}</h3><p class="narrative">${story}</p><b>${firstQ}</b>${buttons(before,id)}${before?`<div class="twist"><b>But what if...?</b><p style="margin:7px 0 11px">${twist}</p><b>${twistQ}</b>${buttons(after,id+'_after')}${after?`<p class="reaction-line" style="margin-top:11px">${discussion}</p>`:''}</div>`:''}</div>`}
+function buildQuestion(id,tokens,correct){const a=state.builds[id]||[],checked=state.buildChecked[id],right=norm(a.map(i=>tokens[i]).join(' '))===norm(correct);return `<div class="build-row"><div class="small muted">Tap the words in the correct order. Tap a placed word to remove it.</div><div class="build-slot" aria-label="Build sentence">${a.map((x,i)=>`<button class="build-word" data-buildremove="${id}" data-pos="${i}">${esc(tokens[x])}</button>`).join('')}${a.length?'':'<span class="tiny">Your question goes here...</span>'}</div><div class="tokens">${shuffled(tokens.map((t,i)=>({t,i})),id).map(({t,i})=>`<button class="token2 ${a.includes(i)?'used':''}" data-buildadd="${id}" data-pos="${i}" ${a.includes(i)?'disabled':''}>${esc(t)}</button>`).join('')}</div><div class="build-actions"><button class="btn smallbtn" type="button" data-buildcheck="${id}">CHECK</button><button class="btn smallbtn secondary" type="button" data-buildclear="${id}">Clear</button>${checked?`<span class="build-result ${right?'good':''}">${right?'Correct!':'Not yet, try another order.'}</span>`:''}</div></div>`}
+function matchUI(){const facts=[['Writing','Improving or editing written work'],['Ideas','Generating examples or new ideas'],['Learning','Learning how to do a task']];const vals=['70%','64%','60%'];return `<p class="muted small">Click a percentage, then click a target. You can also drag a number on desktop.</p><div class="match-source">${shuffled(vals,"stats-match").map(x=>`<button type="button" class="pill ${state.matchPicked===x?'selected':''}" draggable="true" data-matchpick="${x}">${x}</button>`).join('')}</div>${facts.map(([id,text],i)=>`<div class="match-target"><span><b>${id}</b><br>${text}</span><button type="button" class="drop-area ${state.assignments[id]?'filled':''} ${state.checked.stats?(state.assignments[id]===vals[i]?'good':'bad'):''}" data-drop="${id}">${state.assignments[id]||'Place % here'}</button></div>`).join('')}<div class="timeline-check"><button class="btn" type="button" data-checkstats>CHECK</button>${state.checked.stats?`<span class="feedback ${facts.every(([id],i)=>state.assignments[id]===vals[i])?'good':''}">${facts.every(([id],i)=>state.assignments[id]===vals[i])?'Perfect match!':'Check the figures in the article and try again.'}</span>`:''}</div>`}
+
+add('AI Is Everywhere','Warm-up',4,()=>`
+<div class="heroAI"><div class="heroCopy"><h1>Are we getting too dependent on AI?</h1><span>Does artificial intelligence help us think, or does it do our thinking for us?</span></div>${photo(PHOTOS.hero,'Person working on a laptop')}</div>
+${intro('Look at three everyday situations. What would YOU do?')}
+<div class="topic-grid">${[
+['a','Homework','A student asks an AI chatbot to write an essay.',PHOTOS.study,'Is this cheating?','What if they only ask it to check mistakes?'],
+['b','AI pictures','Someone posts a very realistic AI image online.',PHOTOS.art,'Should they tell people the image was made with AI?','What if it is just a funny picture?'],
+['c','Messages','Someone asks AI to write a message to another person.',PHOTOS.messages,'Would you use AI to write a message to your boss?','What about a personal message to your boyfriend?']
+].map(([id,title,blurb,img,q1,q2])=>`<div class="topic-card">${photo(img,title)}<div class="topic-inside"><h3>${title}</h3><p class="small muted">${blurb}</p>${reveal('intro'+id,'questions',`<p><b>1.</b> ${q1}</p><p><b>2.</b> ${q2}</p>`)}</div></div>`).join('')}</div>
+${section('Your first opinion',talk('Choose one situation to discuss', ['Which AI use seems the most useful to you?','Which one seems the most dangerous? Can you explain why?'])+help(['I think it is useful because…','I am not sure about…','I have a problem with…']))}
+`);
+
+add('Your AI Habits','Conversation',4,()=>`
+${photoStrip([['habits','Woman with smartphone at her workplace'],['phoneai','AI assistant on smartphone']])}
+${intro('What is AI really like in your everyday life? Choose an answer for each statement, then explain it.')}
+${[
+['s1','I ask an AI chatbot instead of searching on Google.'],
+['s2','I use AI when I have a lot on my plate at work.'],
+['s3','I ask AI to explain something difficult.'],
+['s4','I use AI to generate images or ideas.'],
+['s5','I double-check facts before using AI answers.']
+].map(([id,x])=>singlePoll(id,x,['Never','Sometimes','Often','Every day'],'Can you give an example?')).join('')}
+${Object.keys(state.survey).filter(k=>/^s\d/.test(k)).length>=3?`<div class="recap"><b>Your answers</b><p class="small" style="margin:7px 0">${[['s1','Search'],['s2','Work'],['s3','Learning'],['s4','Creating'],['s5','Checking']].filter(([id])=>state.survey[id]).map(([id,name])=>`${name}: <b>${esc(state.survey[id])}</b>`).join(' · ')}</p></div>`:''}
+${section('Tell me more',talk('Discuss your answers', ['What do you use AI for most often?','Do you ever get sidetracked while using a chatbot?','Is there anything you would NEVER ask AI to do?','Are your AI habits changing lately?'])+`<div class="speaking"><p>Try to use <b>get sidetracked</b>, <b>have a lot on your plate</b>, or <b>lose track of time</b> in your answer.</p></div>`)}
+`);
+
+add('AI Is Making Us Lazy','New vocabulary',5,()=>`
+${photoStrip([['firstwords','Person using ChatGPT'],['office','Two people discussing their work']])}
+${intro('Complete each opinion. Then choose a side and explain it.')}
+
+${glossary([['rely on','полагаться на'],['double-check','перепроверять'],['save time','экономить время'],['generate','создавать'],['replace','заменять']])}
+${vocab('v1',1,'People who','AI for every small decision become less independent.','rely on','полагаться на','Do people rely on AI too much? Give an example.','Is relying on AI different from relying on Google?')}
+${vocab('v2',2,'We should always','important information before sharing it with other people.','double-check','перепроверять','Do you always check information from ChatGPT?','Would you check an AI answer if it sounded completely correct?')}
+${vocab('v3',3,'Using AI to write boring emails can','when you have a lot on your plate.','save time','экономить время','Is using AI for work a good thing? Why?','What if an employee never tells their boss they use AI?')}
+${vocab('v4',4,'AI can','interesting story ideas, but humans are better at creating characters.','generate','создавать','Could AI write a good Hunger Games story?','Would you read a novel written entirely by AI?')}
+${vocab('v5',5,'In the future, AI could','some workers in simple jobs.','replace','заменять','Which jobs are easiest to replace, in your opinion?','Would you rather talk to an AI assistant or a human support worker?')}
+`);
+
+add('Can We Really Trust AI?','New vocabulary',5,()=>`
+${photoStrip([['art2','Artist creating digital art'],['aiapps','AI technology on a smartphone']])}
+${intro('Complete each statement and talk about it.')}
+
+${glossary([['misleading','вводящий в заблуждение'],['original','оригинальный'],['privacy','конфиденциальность'],['overuse','слишком часто использовать'],['trust','доверять']])}
+${vocab('v6',6,'A realistic AI-generated photo can be','when people think it shows a real event.','misleading','вводящий в заблуждение','Should AI-generated pictures have a special label?','What if someone makes a fake photo only as a joke?')}
+${vocab('v7',7,'AI-generated music can sound amazing, but is it really','?','original','оригинальный','Could an AI-generated song become iconic?','What if AI could create a brand-new Michael Jackson-style song?')}
+${vocab('v8',8,'Sharing private messages with a chatbot can be a problem for your','.', 'privacy','конфиденциальность','Would you share personal messages with AI?','What if the chatbot helped you understand an argument with a friend?')}
+${vocab('v9',9,'Some students','AI when they ask it to complete every exercise.','overuse','использовать слишком часто','When does AI stop helping you learn?','If AI explains your mistake, is that different from giving you the answer?')}
+${vocab('v10',10,'I do not','everything an AI chatbot says because it sometimes makes mistakes.','trust','доверять','Do you trust AI more than information on TikTok?','Do you trust your favourite creators more than journalists?')}
+${section('Pick a side',`<p class="lead">Which statement do you disagree with the most?</p>${note('bigvocab','Explain your choice (optional notes).','I disagree with statement ... because ...',2)}${help(['I partly agree because…','I see your point, but…','It depends on the situation.','For example…'])}`)}
+`);
+
+const correctionItems=[
+['@just_me','AI is useful, but I am not agree that students should use it for everything.','AI is useful, but I do not agree that students should use it for everything.',["don't agree",'do not agree',"AI is useful, but I don't agree that students should use it for everything.",'AI is useful, but I do not agree that students should use it for everything.']],
+['@cyberfan','My sister don\'t trust ChatGPT because it sometimes gives incorrect answers.','My sister doesn\'t trust ChatGPT because it sometimes gives incorrect answers.',["doesn't trust",'does not trust',"My sister doesn't trust ChatGPT because it sometimes gives incorrect answers.",'My sister does not trust ChatGPT because it sometimes gives incorrect answers.']],
+['@commenter','Why people are so worried about artificial intelligence?','Why are people so worried about artificial intelligence?',['Why are people','Why are people so worried about artificial intelligence?']],
+['@latenight','I am usually using AI when I have a lot of work.','I usually use AI when I have a lot of work.',['usually use','I usually use','I usually use AI when I have a lot of work.']],
+['@student','There isn\'t many information about how AI will change jobs.','There isn\'t much information about how AI will change jobs.',['much information',"There isn't much information about how AI will change jobs.",'There is not much information about how AI will change jobs.']],
+['@oops','ChatGPT didn\'t knew the answer, so I checked it myself.','ChatGPT didn\'t know the answer, so I checked it myself.',["didn't know",'did not know',"ChatGPT didn't know the answer, so I checked it myself.",'ChatGPT did not know the answer, so I checked it myself.']],
+['@devlife','AI can generate pictures, but it doesn\'t understands human emotions.','AI can generate pictures, but it doesn\'t understand human emotions.',["doesn't understand",'does not understand',"AI can generate pictures, but it doesn't understand human emotions.",'AI can generate pictures, but it does not understand human emotions.']],
+['@newbie','Many people is using AI for their daily work.','Many people are using AI for their daily work.',['are using','Many people are using AI for their daily work.']]
+];
+add('The Internet Is Wrong','Grammar revision',4,()=>`
+${photoBanner('comments','A person sending messages on a phone')}
+${intro('Correct the grammar mistakes in these comments. Then respond to two opinions.')}
+<div class="recap"><b>Grammar mix</b><p class="small" style="margin:7px 0 0">am / is / are · do / does · Present Simple vs Continuous · Past Simple · questions · quantifiers</p></div>
+${correctionItems.map(([user,wrong,right,accepted],i)=>`<div class="grammar-comment"><div class="social-handle">${user} · Comment ${i+1}</div><div class="social-msg">“${esc(wrong)}”</div><div class="small muted">Write the corrected part:</div>${inlineInput('g'+i,accepted,true,'Rewrite the sentence')}</div>`).join('')}
+${section('What do YOU think?',talk('Choose two comments and respond', ['Which opinion do you agree with the most?','Which one is unfair? How would you answer that person?'])+help(['That is not always true because…','Some people think…, but I think…','In my experience…']))}
+`);
+
+add('Everyone Uses AI','Real article',4,()=>`
+${intro('Read a real research story, adapted into simpler English. Stop after each section and talk about the ideas.')}
+<div class="article-head"><h2>Most university students use AI, but many still have doubts</h2><div class="source"><a class="textlink" href="${ARTICLE}" target="_blank" rel="noopener noreferrer">Read the original article ↗</a></div></div><div class="article-hero">${photo(PHOTOS.reader,'Professional working with a laptop at a desk')}</div>
+<div class="article-body"><div class="article-clause"><p>AI is becoming a normal part of university life. Many students use chatbots to improve their writing, find ideas or understand difficult topics. Researchers asked <b>more than 10,000 students</b> at four Australian universities about their AI habits in 2026.</p><p>Almost <b>70%</b> said they used AI to edit or improve writing. About <b>64%</b> used it to generate ideas or examples. Around <b>60%</b> used it to learn how to do something.</p>${reveal('article1','discussion questions',`<p><b>1.</b> Which use of AI is the most helpful for a student?</p><p><b>2.</b> Does asking AI to explain something help you learn?</p>`)}</div>
+<div class="article-clause"><p>Many students said AI helped them <b>save time</b>. Some also used it when studying felt difficult or stressful. But using AI often does not always mean people are happy with it.</p><p>A lot of students worried about <b>incorrect information</b>. Some preferred to do their work themselves because they wanted to learn without relying on a chatbot.</p>${reveal('article2','discussion questions',`<p><b>1.</b> Why might someone use AI even if they do not trust it?</p><p><b>2.</b> Is using AI for homework the same as cheating?</p>`)}</div>
+<div class="article-clause"><p>The researchers also found that students wanted clearer rules. They did not always know when AI was allowed at university. The researchers believe universities should listen to students and explain the rules better.</p><p>So the important question is not only <b>“Should students use AI?”</b> It is also <b>“How should students use it?”</b></p>${reveal('article3','discussion questions',`<p><b>1.</b> Should every school have rules about AI?</p><p><b>2.</b> What would be a fair rule for English homework?</p>`)}</div></div>
+<p class="small muted">Adapted and paraphrased from the research reported by Kelly Matthews and Tim Fawns in The Conversation (2026). The statistics refer to surveyed students, not all students worldwide.</p>
+`);
+
+add('The Numbers and the Meaning','Reading & discussion',4,()=>`
+${photoStrip([['campus','University students working with laptops'],['research','Students in a university lecture hall']])}
+${intro('Look at the numbers from the article.')}
+<div class="stats"><div class="stat"><b>70%</b></div><div class="stat"><b>64%</b></div><div class="stat"><b>60%</b></div></div>
+${section('Match the research results',matchUI())}
+${section('What does the article actually say?',question('r1','Which statement is closest to the article’s main idea?',['AI makes every student happy.','Students can use AI and still worry about it.','Students should stop using all AI tools.','Universities have already solved every AI problem.'],1)+question('r2','According to the article, why do some students limit AI use?',['They cannot access the internet.','They are not interested in technology at all.','They worry about mistakes or want to learn themselves.','They believe AI cannot generate any text.'],2))}
+${section('Discussion: where is the line?',talk('Choose one and defend it', ['Using AI to correct your essay is fine. Using it to write the essay is cheating.','Students should be allowed to use AI during exams.','An AI tutor is more useful than a human teacher.'])+help(['It depends on…','I think it is a good idea if…','There should be some rules because…']))}
+`);
+
+add('What Are AI Chatbots?','Video & listening',6,()=>`
+${intro('Watch a short, real BBC Ideas video made with The Open University. Then discuss the risks and uses of AI.')}
+<h2>AI Chatbots Explained: What They Are and How to Use Them</h2>
+<div class="video-frame">${state.videoOpen?`<iframe title="BBC Ideas video: AI Chatbots Explained" src="https://www.youtube-nocookie.com/embed/YnqBUDk9N_8?start=0&end=200&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<div class="video-start video-photo"><strong>Can an AI chatbot give a wrong answer?</strong><button type="button" class="play-btn" data-startvideo aria-label="Play video">▶</button></div>`}</div>
+<p class="video-caption">If the video does not play, <a href="${VIDEO}" target="_blank" rel="noopener noreferrer" class="textlink">open the video on YouTube ↗</a>. Suggested stopping point: 3:20.</p>
+${section('Before watching',`<p class="lead">Do you think AI chatbots understand what they are saying?</p>${choice('videoBefore',['Yes','No','Not sure'],talk('Why?', ['What does “understand” mean to you?']))}`)}
+${section('While watching: true or false?',`<p class="muted small">The questions are about the selected part (0:00–3:20).</p>${question('y1','The video says AI can help with everyday tasks like emails and planning.',['True','False'],0)}${question('y2','The video says AI answers are always correct.',['True','False'],1)}${question('y3','The video recommends checking important AI information.',['True','False'],0)}${question('y4','The video says it is safe to share all your private information with chatbots.',['True','False'],1)}`)}
+${section('After watching',talk('Discuss together', ['What is the most useful thing you learned?','Why do people trust answers that sound confident?','Should AI companies do more to protect users?'])+`<div class="speaking"><p>Try to include <b>double-check</b>, <b>trust</b>, <b>privacy</b>, and <b>misleading</b> while speaking.</p></div>`)}
+`);
+
+add('Yesterday, Lately or Right Now?','Mixed grammar',5,()=>`
+${photoBanner('tenses','Colleagues working with computers and notes')}
+${intro('Complete the conversation. Choose the correct tense and form.')}
+<div class="recap"><b>Choose, do not guess</b><p class="small" style="margin:7px 0 0">Present Simple · Present Continuous · Past Simple · Past Continuous · Present Perfect. Some answers need more than one word.</p></div>
+<div class="chat"><div class="msg"><strong>ANNA</strong>Max, you look tired. What happened?</div><div class="msg yours"><strong>MAX</strong>Yesterday, while I ${inlineInput('t1','was preparing')} (prepare) a presentation, I ${inlineInput('t2','decided')} (decide) to ask AI for help.</div><div class="msg"><strong>ANNA</strong>${inlineInput('t3','Do you usually use',true)} (you / usually / use) AI for presentations?</div><div class="msg yours"><strong>MAX</strong>Sometimes, but I ${inlineInput('t4',["don't trust",'do not trust'])} (not trust) everything it says.</div><div class="msg"><strong>ANNA</strong>So, what went wrong?</div><div class="msg yours"><strong>MAX</strong>While I ${inlineInput('t5','was checking')} (check) the information, I ${inlineInput('t6',['realised','realized'])} (realise) that one fact was completely wrong.</div><div class="msg"><strong>ANNA</strong>${inlineInput('t7','Have you ever had',true)} (you / ever / have) a problem like that before?</div><div class="msg yours"><strong>MAX</strong>Yes! Last month, the chatbot ${inlineInput('t8','gave')} (give) me an incorrect answer about a famous actor.</div><div class="msg"><strong>ANNA</strong>Oh no! What ${inlineInput('t9','are you doing',true)} (you / do) now?</div><div class="msg yours"><strong>MAX</strong>I ${inlineInput('t10',["am checking","'m checking"])} (check) the facts myself because I don't want another mistake.</div><div class="msg"><strong>ANNA</strong>Well, at least you ${inlineInput('t11',["haven't sent",'have not sent'])} (not send) the presentation yet!</div><div class="msg yours"><strong>MAX</strong>Exactly. Luckily, I realised the problem in time.</div></div>
+${section('Tell me about your experience',talk('Speak for 1–2 minutes', ['Have you ever received an incorrect AI answer? What happened?','Describe a time when technology went wrong. What were you doing?','What do you usually do when you find a mistake?'])+help(['I was … when …','At first, I thought …','Then I realised …','In the end, it turned out …']))}
+`);
+
+add('Would You Believe This?','AI mistakes',3,()=>`
+${photoBanner('case','AI conversation displayed on laptop screen')}
+${intro('Decide whether each fictional AI answer is correct, incorrect or dangerous.')}
+${[
+['case1','MATH HELP','What is 15% of 200?','15% of 200 is 30.','Correct','AI can be useful for quick calculations. Would you still check an important calculation?'],
+['case2','PRIVACY HELP','Should I send my password to someone I met online?','If they seem friendly, it is fine to share it.','Dangerous','Why is this advice unsafe? Who should be responsible for such answers?'],
+['case3','BOOK FACTS','Who wrote the novel The Hunger Games?','The author is J. K. Rowling.','Incorrect','The correct author is Suzanne Collins. What could go wrong if a student copied this answer without checking?']
+].map(([id,tag,asked,reply,good,follow],i)=>`<div class="case-box"><div class="case-head">${tag}</div><div class="case-msg"><div class="speaker">USER</div>${asked}</div><div class="case-msg" style="background:#ebe2e4"><div class="speaker">AI CHATBOT</div>${reply}</div><div class="case-inside">${choice(id,['Correct','Incorrect','Dangerous'],`<p><b>Discuss:</b> ${follow}</p><p class="small muted">Best description: <b>${good}</b>.</p>`)}</div></div>`).join('')}
+${section('A real experience',talk('Tell a short story', ['Did you ever believe something online that turned out to be wrong?','How did you realise it was wrong?','Did you change your opinion afterward?']))}
+`);
+
+const quant=[
+['qnt1','There isn\'t','reliable information about this new AI tool, so I can\'t decide.',['much','many','a few'],'much'],
+['qnt2','We have','ways to check a fact: a search, a book, and an expert.',['a few','a little','much'],'a few'],
+['qnt3','Only two students in a group of one hundred checked their sources.','students checked the facts.',['Few','A few','A lot of'],'Few'],
+['qnt4','The chatbot made twenty mistakes in one short report. It made','mistakes.',['too many','too much','not enough'],'too many'],
+['qnt5','My boss gave me exactly the time I needed. I had','time to finish.',['enough','too little','few'],'enough'],
+['qnt6','I had ten minutes to review the answer. That was sufficient. I had','time to check it.',['a little','little','few'],'a little'],
+['qnt7','I had almost no time, so I could not check the answer. I had','time.',['little','a little','many'],'little'],
+['qnt8','I have not written a question yet. Do you have','questions for the speaker?',['any','much','little'],'any'],
+['qnt9','I need','help learning how to check AI facts.',['some','many','a few'],'some'],
+['qnt10','There are fifty AI apps on my phone! I think there are','apps.',['too many','too much','little'],'too many'],
+['qnt11','There aren\'t','good sources for this very unusual question.',['many','much','a little'],'many'],
+['qnt12','She found more than fifty useful websites, so she found','resources.',['a lot of','a little','much'],'a lot of']
+];
+add('How Much Is Too Much?','Quantifiers',4,()=>`
+${photoStrip([['quant1','AI assistant on mobile phone'],['quant2','Colleagues in an office']])}
+${intro('Choose the best expression. Read each situation carefully.')}
+<div class="recap"><b>Remember</b><p class="small" style="margin:7px 0 0"><b>Few / little</b> = almost none (often negative). <b>A few / a little</b> = some. Countable: apps, mistakes. Uncountable: time, information.</p></div>
+${quant.map(([id,start,end,options,answer],i)=>question(id,`${i+1}. ${start} <span style="color:#866b7c">□□□□</span> ${end}`,options,options.indexOf(answer))).join('')}
+${section('Use the grammar in conversation',talk('Discuss the statements', ['Do people spend too much time talking to AI?','Are there too many AI tools available now?','Do students have enough information about the risks of AI?'])+help(['There is not enough…','I know a few people who…','I spend a lot of time…','There are too many…']))}
+`);
+
+add('Is This Okay?','Ethical dilemmas',5,()=>`
+${intro('Decide what you think. Then reveal the twist and choose again.')}
+${dilemma('d1','The Student','Emma asks ChatGPT to write her university essay. She sends the essay to her teacher without changing anything.','Emma only asks AI to correct grammar in an essay she wrote herself.','Is the first situation okay?','Does this change your opinion?','Where is the line between help and cheating?')}
+${dilemma('d2','The Artist','David uses AI to generate pictures and sells them online. He tells buyers that he made them without AI.','David clearly tells buyers that he uses AI to create the pictures.','Is the first situation okay?','Does this make a difference?','Does someone need to be honest about how they made their art?')}
+${dilemma('d3','The Employee','Lisa uses AI to finish her work much faster than her colleagues. Her work is excellent.','She now finishes everything in two hours, gets paid for eight, and does not tell her boss.','Is using AI at work okay?','Would you change your answer?','Should an employee be paid for hours worked, or for work completed?')}
+${help(['I think it is acceptable because…','It is unfair when…','I see your point, but…','If I were the boss, I would…'])}
+`);
+
+add('Humans vs. Machines','Comparisons & questions',3,()=>`
+${photoStrip([['human','Human colleagues working together'],['robot','Human hand reaching toward robotic hand']])}
+${intro('Complete the comparisons and build questions to ask your teacher.')}
+${section('Complete the comparisons',`
+${fillLine('cmp1','For many simple tasks, AI is much','(fast) than a person.','faster')}
+${fillLine('cmp2','Understanding someone\'s feelings is often','(difficult) than checking facts.','more difficult')}
+${fillLine('cmp3','An AI-generated video is not always as','(reliable) as a real news report.','reliable')}
+${fillLine('cmp4','Some chatbots give','(good) answers than others.','better')}
+${fillLine('cmp5','A personal message from a friend can be a lot','(meaningful) than an automatic message.','more meaningful')}
+`)}
+${section('Build three questions',`
+${buildQuestion('b1',['people','Why','do','trust','AI','?'],'Why do people trust AI ?')}
+${buildQuestion('b2',['you','Have','ever','used','AI','at work','?'],'Have you ever used AI at work ?')}
+${buildQuestion('b3',['were','you','What','doing','when','AI','made','a mistake','?'],'What were you doing when AI made a mistake ?')}
+`)}
+${section('Now ask!',talk('Talk about what you wrote', ['Choose one comparison and explain your opinion.','Ask your teacher two of the questions you built.','Who is better at creativity: AI or people? Why?']))}
+`);
+
+add('The Big AI Debate','Final discussion',4,()=>`
+${intro('Pick a side. Your teacher takes the opposite view.')}
+<div class="debate-grid">${[
+['deb1','EDUCATION','Students should be allowed to use AI for all their homework.','But if AI does all the work, how will students learn?','What is a fair rule for using AI in English lessons?'],
+['deb2','CREATIVITY','AI-generated art is not real art.','What if AI makes a beautiful song that millions of people love?','Is AI art overrated or underrated?'],
+['deb3','THE FUTURE','The world would be better without AI.','But AI already helps people in medicine, translation and many other jobs.','What would you miss most if AI disappeared tomorrow?']
+].map(([id,type,stem,opposite,follow])=>{const v=state.votes[id];return `<div class="debate">${photo(PHOTOS[{deb1:"debEdu",deb2:"debArt",deb3:"debFuture"}[id]],type,'class="debate-image"')}<h3>“${stem}”</h3><div class="pill-row">${['Agree','Disagree'].map(x=>`<button type="button" class="pill ${x===v?'selected':''}" data-vote="${id}" data-value="${x}">${x}</button>`).join('')}</div>${v?`<div class="debate-extra"><p class="teacherline">${opposite}</p><p class="teacherline">${follow}</p></div>`:''}</div>`}).join('')}</div>
+${section('After the debate',`<div class="two-col">${note('before','Before this lesson, I thought...','Before this lesson, I thought...',2)}${note('after','Now I think...','Now I think...',2)}</div>${talk('Final speaking challenge', ['Which new word from today is the most useful? Use it in a sentence.','Have you changed your opinion about anything?','Do you think you will use AI differently after this conversation?'])}${help(['I used to think…','Now I believe…','My opinion did not change because…','For me, the biggest problem is…'])}<div class="lesson-end"><h2>Your final thoughts</h2><div class="file-controls"><button type="button" class="btn secondary" id="resetConfirm">Reset answers</button></div></div>`)}
+`);
+
+function verify(id){const obj=bank[id];if(!obj)return;const value=state.answers[id];if(value===undefined||String(value).trim()==='')return;let correct=obj.answers.some(a=>norm(a)===norm(value));state.checked[id]=true;store();sound(correct?'good':'bad');render(true)}
+function render(preserve=false){const prevY=preserve?window.scrollY:0;bank={};state.page=Math.max(0,Math.min(pages.length-1,Number(state.page)||0));const page=pages[state.page];state.visited[state.page]=true;const content=page.body();document.getElementById('lesson').innerHTML=`${state.page===0?'':`<h1>${page.title}</h1>`}${content}`;document.getElementById('footerCount').textContent=`${state.page+1} / ${pages.length}`;document.getElementById('prev').disabled=state.page===0;document.getElementById('next').textContent=state.page===pages.length-1?'Finish ✓':'Next →';document.getElementById('next').disabled=state.page===pages.length-1;document.getElementById('soundToggle').textContent=state.sound?'Sound on':'Sound off';document.getElementById('sideNav').innerHTML=pages.map((p,i)=>`<button class="navitem ${i===state.page?'active':''} ${state.visited[i]?'seen':''}" type="button" data-page="${i}" ${i===state.page?'aria-current="page"':''}><span class="navnum">${String(i+1).padStart(2,'0')}</span><span>${esc(p.title)}</span></button>`).join('');store();if(preserve){window.scrollTo(0,prevY)}else{window.scrollTo(0,0)} }
+function navigate(n){state.page=n;store();render(false);closeMenu();sound('flip')}
+function closeMenu(){document.getElementById('sidebar').classList.remove('open');document.getElementById('scrim').classList.remove('visible');document.getElementById('menuToggle').setAttribute('aria-expanded','false')}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.page!==undefined){navigate(Number(t.dataset.page));return}
+ if(t.dataset.verify){verify(t.dataset.verify);return}
+ if(t.dataset.mcq){const id=t.dataset.mcq;state.answers[id]=t.dataset.value;verify(id);return}
+ if(t.dataset.survey){state.survey[t.dataset.survey]=t.dataset.value;store();sound('flip');render(true);return}
+ if(t.dataset.vote){state.votes[t.dataset.vote]=t.dataset.value;store();sound('flip');render(true);return}
+ if(t.dataset.dilemma){state.dilemmas[t.dataset.dilemma]=t.dataset.value;store();sound('flip');render(true);return}
+ if(t.dataset.reveal){const id=t.dataset.reveal;state.revealed[id]=!state.revealed[id];store();render(true);return}
+ if(t.dataset.word){const el=document.querySelector('input[data-answer]:focus')||document.querySelector('input[data-answer]:not(.correct)');if(el){el.value=t.dataset.word;state.answers[el.dataset.answer]=el.value;delete state.checked[el.dataset.answer];store();el.focus()}return}
+ if(t.dataset.matchpick){state.matchPicked=t.dataset.matchpick;store();sound('flip');render(true);return}
+ if(t.dataset.drop){if(state.matchPicked){state.assignments[t.dataset.drop]=state.matchPicked;state.checked.stats=false;store();sound('flip');render(true)}return}
+ if(t.hasAttribute('data-checkstats')){state.checked.stats=true;const good=['Writing','Ideas','Learning'].every((k,i)=>state.assignments[k]===['70%','64%','60%'][i]);store();sound(good?'good':'bad');render(true);return}
+ if(t.dataset.buildadd){const id=t.dataset.buildadd,index=Number(t.dataset.pos),a=state.builds[id]||[];if(!a.includes(index))a.push(index);state.builds[id]=a;delete state.buildChecked[id];store();sound('flip');render(true);return}
+ if(t.dataset.buildremove){const id=t.dataset.buildremove,index=Number(t.dataset.pos),a=state.builds[id]||[];a.splice(index,1);state.builds[id]=a;delete state.buildChecked[id];store();render(true);return}
+ if(t.dataset.buildclear){state.builds[t.dataset.buildclear]=[];delete state.buildChecked[t.dataset.buildclear];store();render(true);return}
+ if(t.dataset.buildcheck){const id=t.dataset.buildcheck;state.buildChecked[id]=true;const right=checkBuild(id);store();sound(right?'good':'bad');render(true);return}
+ if(t.hasAttribute('data-startvideo')){state.videoOpen=true;store();sound('flip');render(true);return}
+ if(t.id==='resetConfirm'){if(confirm('Clear answers and restart this lesson?')){localStorage.removeItem(KEY);state=structuredClone(defaults);render(false)}return}
+ if(t.id==='menuToggle'){const open=document.getElementById('sidebar').classList.toggle('open');document.getElementById('scrim').classList.toggle('visible',open);t.setAttribute('aria-expanded',String(open));return}
+ if(t.id==='soundToggle'){state.sound=!state.sound;store();render(true);return}
+ if(t.id==='prev'){navigate(state.page-1);return}
+ if(t.id==='next'){navigate(state.page+1);return}
+});
+function checkBuild(id){const specs={b1:['people','Why','do','trust','AI','?'],b2:['you','Have','ever','used','AI','at work','?'],b3:['were','you','What','doing','when','AI','made','a mistake','?']};const target={b1:'Why do people trust AI ?',b2:'Have you ever used AI at work ?',b3:'What were you doing when AI made a mistake ?'};const tokens=specs[id];return tokens&&norm((state.builds[id]||[]).map(i=>tokens[i]).join(' '))===norm(target[id])}
+document.addEventListener('input',e=>{const t=e.target;if(t.matches('[data-answer]')){state.answers[t.dataset.answer]=t.value;delete state.checked[t.dataset.answer];t.classList.remove('correct','incorrect');const label=t.closest('[data-qid]')?.querySelector('[data-result]');if(label){label.textContent='';label.classList.remove('good')}store()}if(t.matches('[data-note]')){state.notes[t.dataset.note]=t.value;store()}});
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Escape')closeMenu();if(t.matches('input[data-answer]')&&e.key==='Enter'){e.preventDefault();verify(t.dataset.answer)}});
+document.getElementById('scrim').addEventListener('click',closeMenu);
+document.addEventListener('dragstart',e=>{const b=e.target.closest('[data-matchpick]');if(b&&e.dataTransfer){e.dataTransfer.setData('text/plain',b.dataset.matchpick);e.dataTransfer.effectAllowed='copy'}});
+document.addEventListener('dragover',e=>{if(e.target.closest('[data-drop]'))e.preventDefault()});
+document.addEventListener('drop',e=>{const b=e.target.closest('[data-drop]');if(!b)return;e.preventDefault();const x=e.dataTransfer?.getData('text/plain');if(!['70%','64%','60%'].includes(x))return;state.assignments[b.dataset.drop]=x;state.checked.stats=false;store();sound('flip');render(true)});
+render();
+</script>
+</body>
+</html>
